@@ -1,30 +1,13 @@
-import { workforceFunctions } from "jive-abstract-agentic-workforce"
+import { internalActionGeneric } from "convex/server"
 
 /**
- * The organization's workforce: the workflows it runs, each with its component installed in `convex.config.ts`. It runs
- * none yet. Its clients and workers call these functions, and the deploy runs `workforce:register` after each push.
+ * The organization's workforce: the workflows it runs. It runs none, so there is nothing for anyone to call, and this
+ * server has no public function. 0.1.0 exported every workforce function as a public one, which answered anyone.
+ *
+ * `register` is what each deploy runs after its push. It is internal, so only the deploy's own key reaches it, and with
+ * no workflow it has nothing to register.
  */
-export const {
-  register,
-  remove,
-  setBudgets,
-  createTask,
-  setTaskFields,
-  requeueTask,
-  moveToFront,
-  task,
-  subWorkflowTasks,
-  counts,
-  tasksAt,
-  stepStats,
-  stepRuns,
-  workflow,
-  take,
-  complete,
-  fail,
-  heartbeat,
-  findTasks,
-  prune,
-  startSubWorkflowTasks,
-  subWorkflowTaskEnded,
-} = workforceFunctions({ module: "workforce", workflows: [] })
+export const register = internalActionGeneric({
+  args: {},
+  handler: async () => null,
+})
