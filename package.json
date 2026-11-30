@@ -3,7 +3,7 @@
   "license": "MIT",
   "name": "jive-sh-organization",
   "description": "An organization: the Convex server its workforce runs on, deployed to the organization's Convex server on Jive.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -12,7 +12,7 @@
     "convex": "1.51.0",
     "effect": "4.1.7",
     "jive-abstract-agentic-workforce": "0.1.0",
-    "jive-abstract-organization": "0.1.2"
+    "jive-abstract-organization": "0.1.3"
   },
   "devDependencies": {
     "@types/bun": "1.4.4",
