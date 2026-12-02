@@ -1,10 +1,11 @@
 import assert from "node:assert/strict"
+import { createHash } from "node:crypto"
 import { mkdir } from "node:fs/promises"
 import { isAbsolute, join } from "node:path"
 
 const { WORKFLOW_PACKAGE: name, WORKFLOW_VERSION: version, SOURCE_SHA: head, PREPARED_DIR: output, RESOURCE_BINDINGS = "[]" } = process.env
-assert(name && /^jive-agentic-workflow-[a-z0-9][a-z0-9-]{0,180}$/.test(name), "expected a public workflow package name")
-assert(version && /^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(version), "expected an exact workflow package version")
+assert(name && /^jive-agentic-workflow-[a-z0-9][a-z0-9._-]*$/.test(name) && name.length <= 214, "expected a public workflow package name")
+assert(version && /^\d+\.\d+\.\d+(?:-[\w.-]+)?(?:\+[\w.-]+)?$/.test(version) && version.length <= 128, "expected an exact workflow package version")
 assert(head && /^[a-f0-9]{40}$/.test(head), "expected an exact repository head")
 assert(output && isAbsolute(output), "expected an absolute artifact path")
 const git = Bun.spawnSync(["git", "rev-parse", "HEAD"])
@@ -32,16 +33,18 @@ const lockPath = "bun.lock"
 const current = await Bun.file(manifestPath).json()
 assert(typeof current.jive?.organization?.name === "string", "expected an organization package")
 assert(current.dependencies?.[name] === undefined || current.dependencies[name] === version, "workflow package is already pinned to a different version")
+const bindings = new Map(parseBindings(current.jive.organization.resources ?? []).map((binding) => [key(binding), binding]))
 const source = await Bun.file(installedPath).text()
 const subpath = name + "/workflows"
-const alias = name.replaceAll("-", "_") + "_workflows"
+const alias = "workflow_" + createHash("sha256").update(name).digest("hex").slice(0, 16)
 const importLine = 'import { workflows as ' + alias + ' } from "' + subpath + '"'
 const spread = "  ..." + alias + ","
 const array = /^(export const workflows(?:\s*:[^\n]+?)?\s*=\s*)\[/m
 const installedAlready = new Bun.Transpiler({ loader: "ts" }).scanImports(source).some((item) => item.path === subpath)
 if (installedAlready) assert(source.includes(importLine) && source.includes(spread), "workflow import already uses a different configuration")
 else assert(array.test(source), "expected the organization template's exported workflow array")
-const next = installedAlready ? source : importLine + "\n" + source.replace(" None yet.", "").replace(array, (_, prefix: string) => prefix + "[\n" + spread + (source.includes("[]") ? "\n" : ""))
+const next = installedAlready ? source : importLine + "\n" + source.replace(" None yet.", "").replace(array,
+  (open: string, prefix: string, offset: number, text: string) => prefix + "[\n" + spread + (text[offset + open.length] === "\n" ? "" : "\n"))
 new Bun.Transpiler({ loader: "ts" }).transformSync(next)
 
 function bun(args: string[]) {
@@ -51,7 +54,6 @@ function bun(args: string[]) {
 bun(["add", "--exact", "--lockfile-only", "--ignore-scripts", "--registry", "https://registry.npmjs.org", name + "@" + version])
 const manifest = await Bun.file(manifestPath).json()
 if (requested.length > 0) {
-  const bindings = new Map(parseBindings(manifest.jive.organization.resources ?? []).map((binding) => [key(binding), binding]))
   for (const binding of requested) bindings.set(key(binding), binding)
   manifest.jive.organization.resources = [...bindings.values()]
   await Bun.write(manifestPath, JSON.stringify(manifest, null, 2) + "\n")
