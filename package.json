@@ -31,7 +31,9 @@
     "cicd": {
       "deploy": {
         "verb": "Deploy to",
-        "branches": {},
+        "branches": {
+          "jive-workflow-preparer-hosted-proof": []
+        },
         "previews": false,
         "sequentially": true
       },
