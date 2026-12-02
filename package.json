@@ -19,7 +19,7 @@
   },
   "scripts": {
     "jive:cicd:get-config": "jive-organization cicd get-config",
-    "jive:cicd:build": "jive-organization cicd build",
+    "jive:cicd:build": "bun .github/scripts/prove-workflow-preparer.ts",
     "jive:cicd:audit": "jive-organization cicd audit",
     "jive:cicd:deploy:plan": "jive-organization cicd deploy-plan",
     "jive:cicd:upload-artifacts": "jive-organization cicd upload-artifacts",
@@ -31,11 +31,7 @@
     "cicd": {
       "deploy": {
         "verb": "Deploy to",
-        "branches": {
-          "main": [
-            "Production"
-          ]
-        },
+        "branches": {},
         "previews": false,
         "sequentially": true
       },
