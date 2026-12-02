@@ -7,7 +7,8 @@ assert(process.env.GITHUB_ACTIONS === "true" && process.env.GITHUB_REF_NAME === 
 const root = await mkdtemp(join(process.env.RUNNER_TEMP!, "jive-workflow-preparer-"))
 const source = join(root, "source")
 const output = join(root, "artifact")
-const head = "c3c840f5d32b8e878a51fca036b40d32b2dfe8f5"
+const head = process.env.GITHUB_SHA
+assert(head && /^[a-f0-9]{40}$/.test(head), "expected the exact proof branch commit")
 const name = "jive-agentic-workflow-skill-refinement"
 const version = "0.1.2"
 const env = { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: root }
