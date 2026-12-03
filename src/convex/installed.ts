@@ -1,4 +1,19 @@
 import type { Workflow } from "@jive-sh/workflow-platform"
+import type { InstalledConnector } from "jive-abstract-organization/app/index.js"
+import { convexIdentity } from "jive-connector-backend-host-convex"
+import { digitalOceanIdentity } from "jive-connector-compute-digitalocean"
+import { cloudflareIdentity } from "jive-connector-domain-host-cloudflare"
+import { githubIdentity } from "jive-connector-git-host-github"
+import { npmIdentity } from "jive-connector-package-registry-npm"
+import { githubPagesIdentity } from "jive-connector-static-site-host-github-pages"
+import { jiraIdentity } from "jive-connector-task-board-jira"
+import manifest from "../../package.json"
+
+/**
+ * The Jive organization this server is, as `package.json` names it for the deploy (`jive.organization.name`): the name
+ * its connectors keep its connections under, and the audience of every token for it.
+ */
+export const organization: string = manifest.jive.organization.name
 
 /**
  * The workflows the organization runs, each a definition a workflow package exports from `<package>/workflows`. Both
@@ -6,3 +21,19 @@ import type { Workflow } from "@jive-sh/workflow-platform"
  * in it is installed once. None yet.
  */
 export const workflows: ReadonlyArray<Workflow.WorkflowDefinition<any, any>> = []
+
+/**
+ * The connectors the organization installs, each a dependency in `package.json`: the name its component is mounted
+ * under, the one Jive's server mounted it under, and the connector package's own identity (its system, its name and how a
+ * person signs in).
+ * `convex.config.ts` mounts each one's component under that name.
+ */
+export const connectors: ReadonlyArray<InstalledConnector> = [
+  { mount: "gitHostGithub", identity: githubIdentity },
+  { mount: "packageRegistryNpm", identity: npmIdentity },
+  { mount: "staticSiteHostGithubPages", identity: githubPagesIdentity },
+  { mount: "backendHostConvex", identity: convexIdentity },
+  { mount: "taskBoardJira", identity: jiraIdentity },
+  { mount: "domainHostCloudflare", identity: cloudflareIdentity },
+  { mount: "computeDigitalOcean", identity: digitalOceanIdentity },
+]

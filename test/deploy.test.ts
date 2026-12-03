@@ -14,7 +14,7 @@ describe("organization deploy to a self-hosted server (the local backend)", () =
    * The push `jive-organization cicd deploy` makes once Jive has handed over a self-hosted server's address and admin
    * key, with only the variables a deploy job has: no stray `CONVEX_*` one, and `.env.local` left as it was.
    */
-  test("the deploy pushes the app and registers its workflows, and no one without the deployment's key can call any of it", async () => {
+  test("the deploy pushes the app and registers its workflows, and no one without the deployment's key or a token the server trusts can call any of it", async () => {
     const config = (await Bun.file(new URL("../.convex/local/default/config.json", import.meta.url)).json()) as { adminKey: string }
     const envBefore = await Bun.file(new URL("../.env.local", import.meta.url)).text()
     await Effect.runPromise(
@@ -26,14 +26,14 @@ describe("organization deploy to a self-hosted server (the local backend)", () =
             cwd: new URL("..", import.meta.url).pathname,
             base: { PATH: process.env.PATH ?? "", HOME: process.env.HOME ?? "" },
           })
-          yield* Effect.gen(() => deployer.deploy({ hosting: "selfHosted", url, adminKey: Redacted.make(config.adminKey) }))
+          yield* Effect.gen(() => deployer.deploy({ hosting: "selfHosted", url, adminKey: Redacted.make(config.adminKey) }, { githubOwner: { id: "1", login: "jive-sh" }, bindings: [] }))
         }),
         Effect.provide(BunServices.layer),
       ),
     )
     // Every function over the organization's workflows: nobody without the deployment's key reaches any.
     const names = [
-      "register", "remove", "setBudgets", "setConnections", "bindResource", "unbindResource", "unboundResources", "createTask", "moveToFront",
+      "register", "remove", "setBudgets", "bindResource", "unbindResource", "unboundResources", "resourceRequirements", "createTask", "moveToFront",
       "requeueTask", "setTaskFields", "task", "counts", "installedWorkflows", "tasksAt", "stepStats", "workflow", "budgets", "take", "complete",
       "findTasks", "prune", "stepRuns", "fail", "heartbeat",
     ]
@@ -45,6 +45,18 @@ describe("organization deploy to a self-hosted server (the local backend)", () =
         () => newClient().action(makeFunctionReference<"action">(path), {}),
       ]) await expect(call()).rejects.toThrow("Could not find public function")
     }
+    for (const path of ["connectors:connections", "connectors:serverEnvironment", "pipelineSites:archiveSize"]) {
+      await expect(newClient().query(makeFunctionReference<"query">(path), {})).rejects.toThrow("Could not find public function")
+    }
+    for (const path of ["connectors:connectFromVariable", "connectors:sealForImport"]) {
+      await expect(newClient().action(makeFunctionReference<"action">(path), {})).rejects.toThrow("Could not find public function")
+    }
+    // Compute and site publishing answer a caller with no token only that it may not.
+    expect(await newClient().action(makeFunctionReference<"action">("compute:get"), { id: "decomp/build" })).toMatchObject({ status: "refused" })
+    expect(await newClient().mutation(makeFunctionReference<"mutation">("pipelineSites:archiveUploadUrl"), {})).toMatchObject({ status: "refused" })
+    // The CI gate's functions are public, and answer a caller with no token only that it may not.
+    expect(await newClient().query(makeFunctionReference<"query">("connectors:caller"), {})).toMatchObject({ status: "refused" })
+    expect(await newClient().action(makeFunctionReference<"action">("connectors:call"), { connection: "x:1", module: "repositories", function: "get" })).toMatchObject({ status: "refused" })
     expect(await Bun.file(new URL("../.env.local", import.meta.url)).text()).toBe(envBefore)
   })
 })

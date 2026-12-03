@@ -1,0 +1,13 @@
+import { componentsGeneric, httpRouter } from "convex/server"
+import { computeFunctions, connectorFunctions, installCiHttp, PAGES_UPLOAD_PATH, pipelineSiteFunctions } from "jive-abstract-organization/app/index.js"
+import { connectors, organization } from "./installed"
+
+/** The worker report route: each DigitalOcean worker posts its result here once, with its one-time secret. */
+const compute = computeFunctions({ organization, mount: "computeDigitalOcean", system: "digitalocean", components: componentsGeneric() })
+const http = httpRouter()
+http.route({ path: compute.workerReportPath, method: "POST", handler: compute.workerReport })
+const api = connectorFunctions({ organization, installed: connectors, components: componentsGeneric() })
+const pages = pipelineSiteFunctions({ organization, mount: "staticSiteHostGithubPages", components: componentsGeneric(), module: "pipelineSites" })
+installCiHttp(http, { organization, operations: { ...api.ci, ...compute.ci, ...pages.ci } })
+http.route({ path: PAGES_UPLOAD_PATH, method: "POST", handler: pages.upload })
+export default http
