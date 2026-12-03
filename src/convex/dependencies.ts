@@ -18,6 +18,7 @@ export const { add, additions, recordAddition, bindLockRun, readLockRun, clearLo
   module: "dependencies",
   repositoryAccounts,
   checkWriteAccess: true,
+  trackedLockAdd: true,
   sourceHead,
   installBlocked: "Lockfile preparation is disabled for this organization.",
 })

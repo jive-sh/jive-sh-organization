@@ -19,7 +19,6 @@ export const { connections, serverEnvironment, call, issue, allow, caller, conne
   installed: connectors,
   repositoryAccounts,
   signInDiagnosticMounts: ["staticSiteHostGithubPages"],
-  installBlocked: "Lockfile preparation is disabled for this organization.",
   components: componentsGeneric(),
   signInOf: { packageRegistryNpm: (token) => npmBlob({ token, endable: false }) },
 })
