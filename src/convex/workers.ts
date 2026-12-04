@@ -1,0 +1,20 @@
+import { makeFunctionReference } from "convex/server"
+import { workerFunctions, type WorkerAccessInput } from "jive-abstract-organization/app/index.js"
+import { organization } from "./installed"
+
+const internal = (name: string) => makeFunctionReference<any>(`workflows:${name}`) as any
+
+/**
+ * What the organization's workers may call: today the compute workers its launcher starts (`computeLauncher.ts`), each
+ * with a token this server signed for that machine and its one workflow. The organization takes no feedback items.
+ */
+export const access: WorkerAccessInput = {
+  organization,
+  module: "workers",
+  workflows: {
+    take: internal("take"), complete: internal("complete"), fail: internal("fail"), heartbeat: internal("heartbeat"), findTasks: internal("findTasks"),
+    budgets: internal("budgets"), createTask: internal("createTask"), workflow: internal("workflow"), task: internal("task"),
+  },
+}
+
+export const { take, complete, fail, heartbeat, findTasks, budgets, runAllowed, fileAllowed, recordFile, recordFeedback, forgetFile } = workerFunctions(access)

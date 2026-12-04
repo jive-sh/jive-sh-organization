@@ -5,8 +5,9 @@ The organization `jive-sh` on Jive: its Convex server, made with `jive create or
 or the organization runs it (self-hosted), as the organization chose when it was created on Jive.
 
 - `src/convex/` is the Convex app. `installed.ts` lists what the organization installs:
-  - its workflows: none yet. `convex.config.ts` installs the workflow platform's component once for each, under the
-    workflow's name, and `workflows.ts` makes the internal functions over them;
+  - its workflows: `computeCheck` from `@jive-sh/workflow-platform`, which proves the compute path: each request's one
+    step runs on a DigitalOcean machine the launcher starts. `convex.config.ts` installs the workflow platform's
+    component once for each, under the workflow's name, and `workflows.ts` makes the internal functions over them;
   - its seven connectors, each a dependency in `package.json`, mounted in `convex.config.ts` under the names Jive's
     server used: `gitHostGithub`, `packageRegistryNpm`, `staticSiteHostGithubPages`, `backendHostConvex`,
     `taskBoardJira`, `domainHostCloudflare` and `computeDigitalOcean`. Each seals its connections under this server's
@@ -16,7 +17,15 @@ or the organization runs it (self-hosted), as the organization chose when it was
   one of jive-sh's repositories, or a person Jive signed a token for, calls on its connectors (`connectors:call`,
   `connectors:issue`, an owner's `connectors:allow`). `compute.ts` runs DigitalOcean workers and volumes (`compute:run`,
   `get`, `remove`, `createVolume`, `removeVolume`, an owner's `allow`), and `http.ts` takes each worker's report at
-  `/connectors/compute/digitalocean/worker-report`. `pipelineSites.ts` publishes a repository's site from its own deploy
+  `/connectors/compute/digitalocean/worker-report`.
+- `computeLauncher.ts` is the compute launcher (jive-abstract-organization 0.7.0): every minute (`crons.ts`) it starts a
+  DigitalOcean machine per task queued in front of a step that declares a compute worker resource, up to the workflow's
+  budget and the cap set there per workflow, and removes a workflow's machines once nothing is queued or running. The
+  compute check's machines run in the pool `jive-compute-test` (`jive.organization.resources` in `package.json`), one
+  at a time, 1 CPU and 1 GiB, at most ten minutes each. `computeLauncher:check` starts one machine that only prints,
+  to check the connection. Each machine calls `workers.ts`, the worker interface, with a token this server signs for that
+  machine and its workflow (key `WORKER_SIGNING_KEY`, which the deploy makes once; public key at
+  `/.well-known/organization-worker-jwks.json`), and keeps its runs' files at `/worker/files`. `pipelineSites.ts` publishes a repository's site from its own deploy
   job (`archiveUploadUrl`, `publish`, `publication`).
 - `auth.config.ts` is the CI gate: it trusts GitHub Actions ID tokens for `jive-organization:jive-sh` and Jive's tokens
   for the same audience, and the abstract lets in only a deploy job of Jive's shared pipeline on `main` of a repository
