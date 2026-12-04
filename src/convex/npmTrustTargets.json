@@ -1,0 +1,236 @@
+[
+  {
+    "packageName": "@jive-sh/server-client",
+    "repositoryId": "1436577337",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "server"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "@jive-sh/skill-sync",
+    "repositoryId": "1426629073",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "skill-sync"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-organization",
+    "repositoryId": "1475063017",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-organization"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-connector-git-host-github",
+    "repositoryId": "1477722951",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-connector-git-host-github"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-connector-static-site-host-github-pages",
+    "repositoryId": "1479066947",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-connector-static-site-host-github-pages"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-connector-git-host",
+    "repositoryId": "1479062394",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-connector-git-host"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "@jive-sh/jive",
+    "repositoryId": "879389237",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-connector",
+    "repositoryId": "1434241635",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-connector"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-app-github-pages",
+    "repositoryId": "1445000073",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-app-github-pages"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-connector-compute-digitalocean",
+    "repositoryId": "1481185650",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-connector-compute-digitalocean"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-connector-package-registry-npm",
+    "repositoryId": "1434516430",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-connector-package-registry-npm"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-connector-domain-host-cloudflare",
+    "repositoryId": "1479128294",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-connector-domain-host-cloudflare"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-connector-backend-host-convex",
+    "repositoryId": "1478396466",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-connector-backend-host-convex"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-connector-package-registry",
+    "repositoryId": "1434497125",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-connector-package-registry"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-connector-task-board-jira",
+    "repositoryId": "1478399190",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-connector-task-board-jira"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-connector-compute",
+    "repositoryId": "1480344734",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-connector-compute"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-connector-backend-host",
+    "repositoryId": "1479062587",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-connector-backend-host"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-connector-static-site-host",
+    "repositoryId": "1479062476",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-connector-static-site-host"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-connector-domain-host",
+    "repositoryId": "1479062788",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-connector-domain-host"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-connector-task-board",
+    "repositoryId": "1479062689",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-connector-task-board"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-agentic-workflow",
+    "repositoryId": "1475012512",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-agentic-workflow"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-agentic-workflow-skill-refinement",
+    "repositoryId": "1479115724",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-agentic-workflow-skill-refinement"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-abstraction",
+    "repositoryId": "1462990399",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-abstraction"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-library",
+    "repositoryId": "1338695680",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-library"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-app-expo",
+    "repositoryId": "1434123305",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-app-expo"
+    },
+    "environment": "latest"
+  },
+  {
+    "packageName": "jive-abstract-backend-convex",
+    "repositoryId": "1434119950",
+    "repository": {
+      "owner": "jive-sh",
+      "name": "jive-abstract-backend-convex"
+    },
+    "environment": "latest"
+  }
+]
