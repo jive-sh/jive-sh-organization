@@ -47,7 +47,8 @@
         "sequentially": true
       },
       "runsOnPullRequests": true,
-      "runsOn": "ubuntu-latest"
+      "runsOn": "ubuntu-latest",
+      "requiredSecrets": []
     },
     "organization": {
       "name": "jive-sh",
