@@ -46,7 +46,7 @@ describe("organization deploy to a self-hosted server (the local backend)", () =
       ]) await expect(call()).rejects.toThrow("Could not find public function")
     }
     // A member reads the workflows and their proposals; anyone else is refused, and no one but the deployment writes a proposal.
-    for (const [path, args] of [["workflowView:list", {}], ["workflowView:counts", { workflow: "computeCheck" }], ["proposals:list", { workflow: "computeCheck" }]] as const)
+    for (const [path, args] of [["workflowView:list", {}], ["workflowView:counts", { workflow: "computeCheck" }], ["proposals:list", { workflow: "computeCheck" }], ["workflows:requirements", { workflow: "computeCheck" }]] as const)
       await expect(newClient().query(makeFunctionReference<"query">(path), args)).rejects.toThrow("WorkflowAccessRefused")
     for (const path of ["proposals:put", "proposals:remove"])
       await expect(newClient().mutation(makeFunctionReference<"mutation">(path), {})).rejects.toThrow("Could not find public function")
