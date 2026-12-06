@@ -33,4 +33,7 @@ export const {
   stepRuns,
   fail,
   heartbeat,
+  startSubWorkflowTasks,
+  subWorkflowTaskEnded,
+  sweepSubWorkflowTasks,
 } = workflowFunctions({ workflows, components: componentsGeneric(), connectors: { organization, installed: connectors } })

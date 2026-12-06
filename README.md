@@ -7,12 +7,19 @@ or the organization runs it (self-hosted), as the organization chose when it was
 - `src/convex/` is the Convex app. `installed.ts` lists what the organization installs:
   - its workflows: `computeCheck` from `@jive-sh/workflow-platform`, which proves the compute path: each request's one
     step runs on a DigitalOcean machine the launcher starts. `convex.config.ts` installs the workflow platform's
-    component once for each, under the workflow's name, and `workflows.ts` makes the internal functions over them;
+    component once for each, under the workflow's name, and `workflows.ts` makes the internal functions over them,
+    with the hooks that hand a task to a sub-workflow (`startSubWorkflowTasks`, `subWorkflowTaskEnded`,
+    `sweepSubWorkflowTasks`);
   - its seven connectors, each a dependency in `package.json`, mounted in `convex.config.ts` under the names Jive's
     server used: `gitHostGithub`, `packageRegistryNpm`, `staticSiteHostGithubPages`, `backendHostConvex`,
     `taskBoardJira`, `domainHostCloudflare` and `computeDigitalOcean`. Each seals its connections under this server's
     own `CONNECTION_KEY`, kept for the organization name `jive-sh`. Jira's and Convex's are mounted with no OAuth
     client, so neither signs in yet.
+- `workflowView.ts` is what a member sees of the workflows, with the token Jive's server signs for them: `list`, every
+  installed workflow with its counts, and the reads the Jive app's diagram makes (`workflow`, `counts`, `tasksAt`,
+  `stepStats`, `stepRuns`, `task`). `proposals.ts` keeps proposed versions of its workflows beside them: members read them
+  (`list`, `get`), and only the deployment's own key writes them (`put`, `remove`). Both are jive-abstract-organization
+  0.9.0's.
 - `connectors.ts` holds the organization's connection inventory (`connectors:connections`) and the functions a job of
   one of jive-sh's repositories, or a person Jive signed a token for, calls on its connectors (`connectors:call`,
   `connectors:issue`, an owner's `connectors:allow`). `compute.ts` runs DigitalOcean workers and volumes (`compute:run`,
