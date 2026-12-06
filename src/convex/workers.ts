@@ -1,5 +1,6 @@
 import { makeFunctionReference } from "convex/server"
 import { workerFunctions, type WorkerAccessInput } from "jive-abstract-organization/app/index.js"
+import { comments } from "./comments"
 import { organization } from "./installed"
 
 const internal = (name: string) => makeFunctionReference<any>(`workflows:${name}`) as any
@@ -18,3 +19,6 @@ export const access: WorkerAccessInput = {
 }
 
 export const { take, complete, fail, heartbeat, findTasks, budgets, runAllowed, fileAllowed, recordFile, recordFeedback, forgetFile } = workerFunctions(access)
+
+/** The comment calls of `WorkflowComments`, for the runs of `commentAnswering` whose step lists it. */
+export const { commentGet, commentReact, commentReply, commentEdit } = comments

@@ -6,7 +6,12 @@ or the organization runs it (self-hosted), as the organization chose when it was
 
 - `src/convex/` is the Convex app. `installed.ts` lists what the organization installs:
   - its workflows: `computeCheck` from `@jive-sh/workflow-platform`, which proves the compute path: each request's one
-    step runs on a DigitalOcean machine the launcher starts. `convex.config.ts` installs the workflow platform's
+    step runs on a DigitalOcean machine the launcher starts; and `commentAnswering` from
+    `jive-agentic-workflow-comment-answering`, which answers the comments members leave on the elements of its
+    workflows' diagrams in the Jive app. `comments.ts` keeps those comments (`workflowComments.ts` exports what a member
+    calls, `workers.ts` what the answering workflow's steps call), and makes each new comment, and each newly put 👍, a
+    task of `commentAnswering` in the same transaction. Its steps run on no worker yet, so its tasks wait at Decide.
+    `convex.config.ts` installs the workflow platform's
     component once for each, under the workflow's name, and `workflows.ts` makes the internal functions over them,
     with the hooks that hand a task to a sub-workflow (`startSubWorkflowTasks`, `subWorkflowTaskEnded`,
     `sweepSubWorkflowTasks`);

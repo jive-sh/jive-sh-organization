@@ -1,5 +1,6 @@
 import type { Workflow } from "@jive-sh/workflow-platform"
 import { computeCheck } from "@jive-sh/workflow-platform/worker/compute-check.js"
+import { commentAnswering } from "jive-agentic-workflow-comment-answering/workflows"
 import type { InstalledConnector } from "jive-abstract-organization/app/index.js"
 import { convexIdentity } from "jive-connector-backend-host-convex"
 import { digitalOceanIdentity } from "jive-connector-compute-digitalocean"
@@ -20,8 +21,9 @@ export const organization: string = manifest.jive.organization.name
  * The workflows the organization runs, each a definition a workflow package exports from `<package>/workflows`. Both
  * `convex.config.ts` (their components) and `workflows.ts` (the functions over them) read this list, and each workflow
  * in it is installed once. The compute check proves the compute path: its step runs on a machine the launcher starts.
+ * Comment answering answers the comments members leave on the workflows' diagrams (`comments.ts`).
  */
-export const workflows: ReadonlyArray<Workflow.WorkflowDefinition<any, any>> = [computeCheck]
+export const workflows: ReadonlyArray<Workflow.WorkflowDefinition<any, any>> = [computeCheck, commentAnswering]
 
 /**
  * The connectors the organization installs, each a dependency in `package.json`: the name its component is mounted
