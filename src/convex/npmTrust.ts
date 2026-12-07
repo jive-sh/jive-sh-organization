@@ -17,7 +17,7 @@ const row = v.object({ ...target.fields, verified: v.boolean() })
 type Row = typeof row.type
 type Identity = { organization: string; owner: string; connection: string }
 type Reply =
-  | { status: "waiting"; requestId: string; url: string; account: string; count: number; pollAfterMs: number }
+  | { status: "waiting"; requestId: string; url: string; account: string; count: number; pollAfterMs: number; rpId?: string; passkeyId?: string }
   | { status: "working"; requestId: string; account: string; count: number; pollAfterMs: number }
   | { status: "done" }
   | { status: "refused"; reason: string }
