@@ -20,4 +20,5 @@ const worker = (name: string) => makeFunctionReference<any>(`workers:${name}`) a
 const workerRoutes = workerHttp(access, { runAllowed: worker("runAllowed"), fileAllowed: worker("fileAllowed"), recordFile: worker("recordFile"), recordFeedback: worker("recordFeedback"), forgetFile: worker("forgetFile") })
 http.route({ path: "/worker/files", method: "POST", handler: workerRoutes.storeFile })
 http.route({ path: "/worker/files", method: "GET", handler: workerRoutes.readFile })
+http.route({ path: "/worker/feedback", method: "POST", handler: workerRoutes.addFeedback })
 export default http

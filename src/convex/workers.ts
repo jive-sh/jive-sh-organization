@@ -7,11 +7,17 @@ const internal = (name: string) => makeFunctionReference<any>(`workflows:${name}
 
 /**
  * What the organization's workers may call: today the compute workers its launcher starts (`computeLauncher.ts`), each
- * with a token this server signed for that machine and its one workflow. The organization takes no feedback items.
+ * with a token this server signed for that machine and its one workflow. Managed skill-sync intake adds feedback to skillRefinement.
  */
 export const access: WorkerAccessInput = {
   organization,
   module: "workers",
+  feedback: {
+    workflow: "skillRefinement",
+    fieldsOf: ({ item, machine, earlierTries }) => ({ item, machine, earlierTries }),
+    textFile: "item.md",
+    earlierTriesFile: "earlier-tries.md",
+  },
   workflows: {
     take: internal("take"), complete: internal("complete"), fail: internal("fail"), heartbeat: internal("heartbeat"), findTasks: internal("findTasks"),
     budgets: internal("budgets"), createTask: internal("createTask"), workflow: internal("workflow"), task: internal("task"),
