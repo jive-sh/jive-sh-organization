@@ -16,7 +16,7 @@
         "jive-connector-compute-digitalocean": "0.4.0",
         "jive-connector-domain-host-cloudflare": "0.5.1",
         "jive-connector-git-host-github": "0.3.5",
-        "jive-connector-package-registry-npm": "0.8.0",
+        "jive-connector-package-registry-npm": "0.8.1",
         "jive-connector-static-site-host-github-pages": "0.2.2",
         "jive-connector-task-board-jira": "0.2.1",
       },
@@ -243,7 +243,7 @@
 
     "jive-connector-git-host-github": ["jive-connector-git-host-github@0.3.5", "", { "dependencies": { "effect": "4.1.7", "jive-abstract-connector": "0.8.3", "jive-abstract-connector-git-host": "0.1.9" }, "peerDependencies": { "convex": "^1.48.0" } }, "sha512-Ajgs8IW6XQKh8Q9Uxtepw9oNOe/P0VUqM/M3dBap7NxV1fDdY9UEWTIi9qqbmuTQl+UO407wsgGbezxw8r9qMg=="],
 
-    "jive-connector-package-registry-npm": ["jive-connector-package-registry-npm@0.8.0", "", { "dependencies": { "effect": "^4.0.0", "fflate": "^0.8.3", "jive-abstract-connector": "0.9.0", "jive-abstract-connector-package-registry": "0.5.6", "jose": "6.2.18", "validate-npm-package-name": "8.0.0" }, "peerDependencies": { "convex": "^1.48.0" } }, "sha512-udIxOaIAO7V0//4op8gePWn9xrYk5utMzSNZyFtpRBBC95EBTXFge3uvgg3MWQYt5g4skWS96nFbeSyYhrv/tQ=="],
+    "jive-connector-package-registry-npm": ["jive-connector-package-registry-npm@0.8.1", "", { "dependencies": { "effect": "^4.0.0", "fflate": "^0.8.3", "jive-abstract-connector": "0.9.0", "jive-abstract-connector-package-registry": "0.5.6", "jose": "6.2.18", "validate-npm-package-name": "8.0.0" }, "peerDependencies": { "convex": "^1.48.0" } }, "sha512-CRaX0QGR195cPJUUaIxlBYh9bEzBW6Cfc/YCUZY1LdEQzS0B+cNw7YDdizoleqtR3gfnlMRnxRix/vrbDrgPbQ=="],
 
     "jive-connector-static-site-host-github-pages": ["jive-connector-static-site-host-github-pages@0.2.2", "", { "dependencies": { "fflate": "0.8.3", "jive-abstract-connector": "0.8.3", "jive-abstract-connector-static-site-host": "0.1.4", "jive-connector-git-host-github": "0.3.4", "modern-tar": "0.8.7" }, "peerDependencies": { "convex": "^1.48.0", "effect": "^4.0.0", "typescript": "^5.9.3" } }, "sha512-uavLrLenQVaPUEYgcCMN5aCZfGGmL8+kWV4OopFk8gib5FWkhTdJXNVujtlUmj/15dxvjUt2HwbJ6wIdmg+C3g=="],
 
