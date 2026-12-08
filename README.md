@@ -24,8 +24,10 @@ or the organization runs it (self-hosted), as the organization chose when it was
   installed workflow with its counts, and the reads the Jive app's diagram makes (`workflow`, `counts`, `tasksAt`,
   `stepStats`, `stepRuns`, `task`), an owner's `setBudgets`, and the organization's spending limit: a member reads it
   (`spendingLimit`) and an owner sets it (`setSpendingLimit`). While the newest reading of what the organization has spent
-  is at or past the limit, no agent step of any workflow is given out. Nothing records readings yet:
-  `workflows:recordSpendingReading` is where they will be recorded (jive-abstract-organization 0.15.0). `proposals.ts` keeps proposed versions of its workflows beside them: members read them
+  is at or past the limit, no agent step of any workflow is given out. Registration attaches `workflows:timerTurnDue`
+  to workflows with timers. The hook checks resource bindings and the spending hold for agent entry steps before a
+  timer creates a task (jive-abstract-organization 0.16.0). Nothing records readings yet:
+  `workflows:recordSpendingReading` is where they will be recorded. `proposals.ts` keeps proposed versions of its workflows beside them: members read them
   (`list`, `get`), and only the deployment's own key writes them (`put`, `remove`). Both are jive-abstract-organization
   0.9.0's.
 - `connectors.ts` holds the organization's connection inventory (`connectors:connections`) and the functions a job of

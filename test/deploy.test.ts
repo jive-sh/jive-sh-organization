@@ -35,7 +35,7 @@ describe("organization deploy to a self-hosted server (the local backend)", () =
     const names = [
       "register", "remove", "setBudgets", "bindResource", "unbindResource", "unboundResources", "resourceRequirements", "createTask", "moveToFront",
       "requeueTask", "setTaskFields", "task", "counts", "installedWorkflows", "tasksAt", "stepStats", "workflow", "budgets", "spendingLimit", "recordSpendingReading", "take", "complete",
-      "findTasks", "prune", "stepRuns", "fail", "heartbeat", "startSubWorkflowTasks", "subWorkflowTaskEnded", "sweepSubWorkflowTasks",
+      "findTasks", "prune", "stepRuns", "fail", "heartbeat", "timerTurnDue", "startSubWorkflowTasks", "subWorkflowTaskEnded", "sweepSubWorkflowTasks",
       "resourceOfRun", "callResource",
     ]
     for (const name of names) {
