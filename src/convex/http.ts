@@ -1,5 +1,5 @@
 import { componentsGeneric, httpRouter, makeFunctionReference } from "convex/server"
-import { computeFunctions, connectorFunctions, installCiHttp, lockCallback, ORGANIZATION_WORKER_JWKS_PATH, organizationWorkerJwks, PAGES_UPLOAD_PATH, pipelineSiteFunctions, workerHttp } from "jive-abstract-organization/app/index.js"
+import { computeFunctions, connectorFunctions, installCiHttp, lockCallback, managedWorkerTokenHttp, ORGANIZATION_WORKER_JWKS_PATH, organizationWorkerJwks, PAGES_UPLOAD_PATH, pipelineSiteFunctions, workerHttp } from "jive-abstract-organization/app/index.js"
 import manifest from "../../package.json"
 import { connectors, organization } from "./installed"
 import { repositoryAccounts } from "./repositoryAccounts"
@@ -16,6 +16,10 @@ installCiHttp(http, { organization, observeJob: repositoryAccounts.observeJob, o
 http.route({ path: PAGES_UPLOAD_PATH, method: "POST", handler: pages.upload })
 // The compute workers: the key their tokens are checked with, and their runs' files.
 http.route({ path: ORGANIZATION_WORKER_JWKS_PATH, method: "GET", handler: organizationWorkerJwks })
+http.route({ path: "/worker/token", method: "POST", handler: managedWorkerTokenHttp({
+  organization,
+  workflows: { work: ["skillRefinement", "skillRefinementRetries"], intake: ["skillRefinement"] },
+}) })
 const worker = (name: string) => makeFunctionReference<any>(`workers:${name}`) as any
 const workerRoutes = workerHttp(access, { runAllowed: worker("runAllowed"), fileAllowed: worker("fileAllowed"), recordFile: worker("recordFile"), recordFeedback: worker("recordFeedback"), forgetFile: worker("forgetFile") })
 http.route({ path: "/worker/files", method: "POST", handler: workerRoutes.storeFile })
