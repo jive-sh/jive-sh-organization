@@ -8,6 +8,7 @@ const internal = (name: string) => makeFunctionReference<any>(`workflows:${name}
 /**
  * What the organization's workers may call: today the compute workers its launcher starts (`computeLauncher.ts`), each
  * with a token this server signed for that machine and its one workflow. Managed skill-sync intake adds feedback to skillRefinement.
+ * `resourceCall` reaches the connector a run's declared resource is bound to, through `workflows:callResource`.
  */
 export const access: WorkerAccessInput = {
   organization,
@@ -21,10 +22,11 @@ export const access: WorkerAccessInput = {
   workflows: {
     take: internal("take"), complete: internal("complete"), fail: internal("fail"), heartbeat: internal("heartbeat"), findTasks: internal("findTasks"),
     budgets: internal("budgets"), createTask: internal("createTask"), workflow: internal("workflow"), task: internal("task"),
+    callResource: internal("callResource"),
   },
 }
 
-export const { take, complete, fail, heartbeat, findTasks, budgets, runAllowed, fileAllowed, recordFile, recordFeedback, forgetFile } = workerFunctions(access)
+export const { take, complete, fail, heartbeat, findTasks, budgets, resourceCall, runAllowed, fileAllowed, recordFile, recordFeedback, forgetFile } = workerFunctions(access)
 
 /** The comment calls of `WorkflowComments`, for the runs of `commentAnswering` whose step lists it. */
 export const { commentGet, commentReact, commentReply, commentEdit } = comments

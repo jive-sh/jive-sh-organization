@@ -6,6 +6,7 @@ import { organization, workflows } from "./installed"
  * What a member of the organization sees of its workflows, read with the token Jive's server signs for them: the
  * installed workflows with their counts (`list`), and the reads the workflow platform's dashboard makes, under its own
  * names, so the Jive app hands this module's references to the dashboard as they are, and `setBudgets`, with which an
- * owner changes how many of a workflow's agent and code steps run at once. No one else reads or changes any of it.
+ * owner changes how many of a workflow's agent and code steps run at once. A member reads the organization's spending
+ * limit (`spendingLimit`) and an owner sets it (`setSpendingLimit`). No one else reads or changes any of it.
  */
-export const { list, workflow, counts, tasksAt, stepStats, stepRuns, task, setBudgets } = workflowViewFunctions({ organization, workflows, components: componentsGeneric() })
+export const { list, workflow, counts, tasksAt, stepStats, stepRuns, task, setBudgets, spendingLimit, setSpendingLimit } = workflowViewFunctions({ organization, workflows, components: componentsGeneric() })

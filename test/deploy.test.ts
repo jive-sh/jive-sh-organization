@@ -34,8 +34,9 @@ describe("organization deploy to a self-hosted server (the local backend)", () =
     // Every function over the organization's workflows: nobody without the deployment's key reaches any.
     const names = [
       "register", "remove", "setBudgets", "bindResource", "unbindResource", "unboundResources", "resourceRequirements", "createTask", "moveToFront",
-      "requeueTask", "setTaskFields", "task", "counts", "installedWorkflows", "tasksAt", "stepStats", "workflow", "budgets", "take", "complete",
+      "requeueTask", "setTaskFields", "task", "counts", "installedWorkflows", "tasksAt", "stepStats", "workflow", "budgets", "spendingLimit", "recordSpendingReading", "take", "complete",
       "findTasks", "prune", "stepRuns", "fail", "heartbeat", "startSubWorkflowTasks", "subWorkflowTaskEnded", "sweepSubWorkflowTasks",
+      "resourceOfRun", "callResource",
     ]
     for (const name of names) {
       const path = `workflows:${name}`
@@ -46,8 +47,12 @@ describe("organization deploy to a self-hosted server (the local backend)", () =
       ]) await expect(call()).rejects.toThrow("Could not find public function")
     }
     // A member reads the workflows and their proposals; anyone else is refused, and no one but the deployment writes a proposal.
-    for (const [path, args] of [["workflowView:list", {}], ["workflowView:counts", { workflow: "computeCheck" }], ["proposals:list", { workflow: "computeCheck" }], ["workflows:requirements", { workflow: "computeCheck" }]] as const)
+    for (const [path, args] of [["workflowView:list", {}], ["workflowView:counts", { workflow: "computeCheck" }], ["workflowView:spendingLimit", {}], ["proposals:list", { workflow: "computeCheck" }], ["workflows:requirements", { workflow: "computeCheck" }]] as const)
       await expect(newClient().query(makeFunctionReference<"query">(path), args)).rejects.toThrow("WorkflowAccessRefused")
+    // Only an owner sets the spending limit.
+    await expect(newClient().mutation(makeFunctionReference<"mutation">("workflowView:setSpendingLimit"), { limit: 0 })).rejects.toThrow("WorkflowAccessRefused")
+    // A worker's resource call needs a worker's token.
+    await expect(newClient().action(makeFunctionReference<"action">("workers:resourceCall"), { run: "x", resource: "source", module: "repositories", function: "get" })).rejects.toThrow("WorkerRefused")
     for (const path of ["proposals:put", "proposals:remove"])
       await expect(newClient().mutation(makeFunctionReference<"mutation">(path), {})).rejects.toThrow("Could not find public function")
     for (const path of ["connectors:connections", "connectors:serverEnvironment", "pipelineSites:archiveSize"]) {

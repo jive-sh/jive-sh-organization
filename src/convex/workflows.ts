@@ -6,7 +6,9 @@ import { connectors, organization, workflows } from "./installed"
  * The functions over the organization's workflows: registering them, giving out their work, binding their resources to
  * its connectors' connections and reading them. Each deploy runs `register` after its push. Every one is internal, so
  * only the deployment's own key reaches it, except `requirements`, which answers a member of the organization with what
- * each workflow's declared resources are bound to.
+ * each workflow's declared resources are bound to. `resourceOfRun` and `callResource` are what a worker's
+ * `resourceCall` reaches a connector through, for a step's declared resource; `recordSpendingReading` is where a reading
+ * of what the organization has spent is recorded for its spending limit.
  */
 export const {
   requirements,
@@ -28,6 +30,8 @@ export const {
   stepStats,
   workflow,
   budgets,
+  spendingLimit,
+  recordSpendingReading,
   take,
   complete,
   findTasks,
@@ -38,4 +42,6 @@ export const {
   startSubWorkflowTasks,
   subWorkflowTaskEnded,
   sweepSubWorkflowTasks,
+  resourceOfRun,
+  callResource,
 } = workflowFunctions({ workflows, components: componentsGeneric(), connectors: { organization, installed: connectors } })

@@ -22,7 +22,10 @@ or the organization runs it (self-hosted), as the organization chose when it was
     client, so neither signs in yet.
 - `workflowView.ts` is what a member sees of the workflows, with the token Jive's server signs for them: `list`, every
   installed workflow with its counts, and the reads the Jive app's diagram makes (`workflow`, `counts`, `tasksAt`,
-  `stepStats`, `stepRuns`, `task`). `proposals.ts` keeps proposed versions of its workflows beside them: members read them
+  `stepStats`, `stepRuns`, `task`), an owner's `setBudgets`, and the organization's spending limit: a member reads it
+  (`spendingLimit`) and an owner sets it (`setSpendingLimit`). While the newest reading of what the organization has spent
+  is at or past the limit, no agent step of any workflow is given out. Nothing records readings yet:
+  `workflows:recordSpendingReading` is where they will be recorded (jive-abstract-organization 0.15.0). `proposals.ts` keeps proposed versions of its workflows beside them: members read them
   (`list`, `get`), and only the deployment's own key writes them (`put`, `remove`). Both are jive-abstract-organization
   0.9.0's.
 - `connectors.ts` holds the organization's connection inventory (`connectors:connections`) and the functions a job of
@@ -37,7 +40,9 @@ or the organization runs it (self-hosted), as the organization chose when it was
   at a time, 1 CPU and 1 GiB, at most ten minutes each. `computeLauncher:check` starts one machine that only prints,
   to check the connection. Each machine calls `workers.ts`, the worker interface, with a token this server signs for that
   machine and its workflow (key `WORKER_SIGNING_KEY`, which the deploy makes once; public key at
-  `/.well-known/organization-worker-jwks.json`), and keeps its runs' files at `/worker/files`. `pipelineSites.ts` publishes a repository's site from its own deploy
+  `/.well-known/organization-worker-jwks.json`), and keeps its runs' files at `/worker/files`. A step that lists a
+  declared resource reaches it with `workers:resourceCall`, which runs one function of the connector the resource is
+  bound to, as the step's workflow, through `workflows:callResource` (jive-abstract-organization 0.14.0). `pipelineSites.ts` publishes a repository's site from its own deploy
   job (`archiveUploadUrl`, `publish`, `publication`).
 - `auth.config.ts` is the CI gate: it trusts GitHub Actions ID tokens for `jive-organization:jive-sh` and Jive's tokens
   for the same audience, and the abstract lets in only a deploy job of Jive's shared pipeline on `main` of a repository
