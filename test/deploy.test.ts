@@ -51,6 +51,7 @@ describe("organization deploy to a self-hosted server (the local backend)", () =
       await expect(newClient().query(makeFunctionReference<"query">(path), args)).rejects.toThrow("WorkflowAccessRefused")
     // Only an owner sets the spending limit.
     await expect(newClient().mutation(makeFunctionReference<"mutation">("workflowView:setSpendingLimit"), { limit: 0 })).rejects.toThrow("WorkflowAccessRefused")
+    await expect(newClient().mutation(makeFunctionReference<"mutation">("workflowView:setRunLimit"), { workflow: "computeCheck", limit: 2 })).rejects.toThrow("WorkflowAccessRefused")
     // A worker's resource call needs a worker's token.
     await expect(newClient().action(makeFunctionReference<"action">("workers:resourceCall"), { run: "x", resource: "source", module: "repositories", function: "get" })).rejects.toThrow("WorkerRefused")
     for (const path of ["proposals:put", "proposals:remove"])

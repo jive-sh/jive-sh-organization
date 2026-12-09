@@ -9,4 +9,4 @@ import { organization, workflows } from "./installed"
  * owner changes how many of a workflow's agent and code steps run at once. A member reads the organization's spending
  * limit (`spendingLimit`) and an owner sets it (`setSpendingLimit`). No one else reads or changes any of it.
  */
-export const { list, workflow, counts, tasksAt, stepStats, stepRuns, task, setBudgets, spendingLimit, setSpendingLimit } = workflowViewFunctions({ organization, workflows, components: componentsGeneric() })
+export const { list, workflow, counts, tasksAt, stepStats, stepRuns, task, setBudgets, setRunLimit, spendingLimit, setSpendingLimit } = workflowViewFunctions({ organization, workflows, components: componentsGeneric() })
