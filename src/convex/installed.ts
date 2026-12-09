@@ -8,7 +8,8 @@ import type { InstalledConnector } from "jive-abstract-organization/app/index.js
 import { convexIdentity } from "jive-connector-backend-host-convex"
 import { digitalOceanIdentity } from "jive-connector-compute-digitalocean"
 import { cloudflareIdentity } from "jive-connector-domain-host-cloudflare"
-import { githubIdentity } from "jive-connector-git-host-github"
+import { githubIdentity } from "jive-connector-github"
+import { githubIdentity as legacyGitHubIdentity } from "jive-connector-git-host-github"
 import { npmIdentity } from "jive-connector-package-registry-npm"
 import { githubPagesIdentity } from "jive-connector-static-site-host-github-pages"
 import { jiraIdentity } from "jive-connector-task-board-jira"
@@ -48,7 +49,8 @@ export const workflows: ReadonlyArray<Workflow.WorkflowDefinition<any, any>> = [
  * `convex.config.ts` mounts each one's component under that name.
  */
 export const connectors: ReadonlyArray<InstalledConnector> = [
-  { mount: "gitHostGithub", identity: githubIdentity },
+  { mount: "gitHostGithub", identity: legacyGitHubIdentity },
+  { mount: "github", identity: githubIdentity, requestedResources: true },
   { mount: "packageRegistryNpm", identity: npmIdentity },
   { mount: "staticSiteHostGithubPages", identity: githubPagesIdentity },
   { mount: "backendHostConvex", identity: convexIdentity },
