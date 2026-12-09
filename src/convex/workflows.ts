@@ -13,6 +13,7 @@ import { connectors, organization, workflows } from "./installed"
 export const {
   requirements,
   register,
+  registerOne,
   remove,
   setBudgets,
   bindResource,
