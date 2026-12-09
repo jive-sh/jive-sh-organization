@@ -5,6 +5,9 @@ The organization `jive-sh` on Jive: its Convex server, made with `jive create or
 or the organization runs it (self-hosted), as the organization chose when it was created on Jive.
 
 - `src/convex/` is the Convex app. `installed.ts` lists what the organization installs:
+  - hourly AI Collab Contents maintenance. The native timer in `commandDocMaintenanceHourly` dispatches a
+    `commandDocMaintenance` task for each configured project tab. The Contents step requires a worker with
+    the document-scoped `ContentsDocs` connection.
   - its workflows: `computeCheck` from `@jive-sh/workflow-platform`, which proves the compute path: each request's one
     step runs on a DigitalOcean machine the launcher starts; and `commentAnswering` from
     `jive-agentic-workflow-comment-answering`, which answers the comments members leave on the elements of its

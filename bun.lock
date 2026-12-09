@@ -10,6 +10,7 @@
         "convex": "1.51.0",
         "effect": "4.1.7",
         "jive-abstract-organization": "0.18.0",
+        "jive-agentic-workflow-command-doc-maintenance": "0.1.0",
         "jive-agentic-workflow-comment-answering": "0.3.0",
         "jive-agentic-workflow-skill-refinement": "0.2.1",
         "jive-connector-backend-host-convex": "0.1.3",
@@ -230,6 +231,8 @@
     "jive-abstract-organization-linux-x64": ["jive-abstract-organization@0.18.0-latest-linux-x64", "", { "os": "linux", "cpu": "x64" }, "sha512-/7AwiAjMYJpfj5rJELYtrP6Ei7sLmuUXBfIr2cu5NJin0bxh6vWxW90ip3O+o6vJHVUURl3LRdpK65AWrNXxxA=="],
 
     "jive-abstract-organization-windows-x64": ["jive-abstract-organization@0.18.0-latest-windows-x64", "", { "os": "win32", "cpu": "x64" }, "sha512-fqrRqpTPQOpDp2mf0NEANgNRk61Qv//DscpGHgrQKiwiE7WMiZzkQWiaj8RZ0bwpxWj/DlILIpjWJJY1WW/FlQ=="],
+
+    "jive-agentic-workflow-command-doc-maintenance": ["jive-agentic-workflow-command-doc-maintenance@0.1.0", "", { "peerDependencies": { "@jive-sh/workflow-platform": "^1.9.0", "effect": "^4.1.7" } }, "sha512-bt+hYRqRFZ26rg1Lq4GKqG/0vJnp5Px2fLJmuecCiie7f/c9yKbSCDeNBbxzhZjy5XGmkDYivv+KiwXR138GgQ=="],
 
     "jive-agentic-workflow-comment-answering": ["jive-agentic-workflow-comment-answering@0.3.0", "", { "peerDependencies": { "@jive-sh/workflow-platform": "^1.9.1", "effect": "^4.1.7" } }, "sha512-CZGpRe+Lg4lRAVrMFsFIftp6g/VLU4jAOcHJzh0Za9q0LqDDV/5aRfxajwR7/Ry+c9wI+FRgBrGSYoMkcw7inA=="],
 
