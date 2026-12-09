@@ -8,7 +8,7 @@ or the organization runs it (self-hosted), as the organization chose when it was
   - hourly AI Collab Contents maintenance. The native timer in `commandDocMaintenanceHourly` dispatches a
     `commandDocMaintenance` task for each configured project tab. The Contents step requires a worker with
     the document-scoped `ContentsDocs` connection.
-  - its workflows: `computeCheck` from `@jive-sh/workflow-platform`, which proves the compute path: each request's one
+  - its workflows: `computeCheck` from `jive-agentic-workflow-compute-check`, which proves the compute path: each request's one
     step runs on a DigitalOcean machine the launcher starts; and `commentAnswering` from
     `jive-agentic-workflow-comment-answering`, which answers the comments members leave on the elements of its
     workflows' diagrams in the Jive app. `comments.ts` keeps those comments (`workflowComments.ts` exports what a member
@@ -41,7 +41,7 @@ or the organization runs it (self-hosted), as the organization chose when it was
 - `computeLauncher.ts` is the compute launcher (jive-abstract-organization 0.7.0): every minute (`crons.ts`) it starts a
   DigitalOcean machine per task queued in front of a step that declares a compute worker resource, up to the workflow's
   budget and the cap set there per workflow, and removes a workflow's machines once nothing is queued or running. The
-  compute check's machines run in the pool `jive-compute-test` (`jive.organization.resources` in `package.json`), one
+  compute check's machines install `jive-agentic-workflow-compute-check` and run in the pool `jive-compute-test` (`jive.organization.resources` in `package.json`), one
   at a time, 1 CPU and 1 GiB, at most ten minutes each. `computeLauncher:check` starts one machine that only prints,
   to check the connection. Each machine calls `workers.ts`, the worker interface, with a token this server signs for that
   machine and its workflow (key `WORKER_SIGNING_KEY`, which the deploy makes once; public key at

@@ -1,5 +1,5 @@
 import type { Workflow } from "@jive-sh/workflow-platform"
-import { computeCheck } from "@jive-sh/workflow-platform/worker/compute-check.js"
+import { computeCheck } from "jive-agentic-workflow-compute-check/workflows"
 import { commandDocMaintenance, commandDocMaintenanceHourly } from "jive-agentic-workflow-command-doc-maintenance/workflows"
 import { commentAnswering } from "jive-agentic-workflow-comment-answering/workflows"
 import { skillRefinement, skillRefinementRetries } from "jive-agentic-workflow-skill-refinement/workflows"
