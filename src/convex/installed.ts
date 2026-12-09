@@ -1,4 +1,5 @@
 import type { Workflow } from "@jive-sh/workflow-platform"
+import { Option } from "effect"
 import { computeCheck } from "@jive-sh/workflow-platform/worker/compute-check.js"
 import { commandDocMaintenance, commandDocMaintenanceHourly } from "jive-agentic-workflow-command-doc-maintenance/workflows"
 import { commentAnswering } from "jive-agentic-workflow-comment-answering/workflows"
@@ -25,7 +26,20 @@ export const organization: string = manifest.jive.organization.name
  * in it is installed once. The compute check proves the compute path: its step runs on a machine the launcher starts.
  * Comment answering answers the comments members leave on the workflows' diagrams (`comments.ts`).
  */
-export const workflows: ReadonlyArray<Workflow.WorkflowDefinition<any, any>> = [computeCheck, commentAnswering, skillRefinementRetries, skillRefinement, commandDocMaintenance, commandDocMaintenanceHourly]
+function fromInstalledPackage(definition: Workflow.WorkflowDefinition<any, any>, name: keyof typeof manifest.dependencies, repository: string) {
+  // The installed package pins identify older definitions built before provenance was emitted.
+  return { ...definition, package: Option.orElse(definition.package ?? Option.none(), () =>
+    Option.some({ name, version: manifest.dependencies[name], repository })) }
+}
+
+export const workflows: ReadonlyArray<Workflow.WorkflowDefinition<any, any>> = [
+  fromInstalledPackage(computeCheck, "@jive-sh/workflow-platform", "https://github.com/jive-sh/workflow-platform"),
+  fromInstalledPackage(commentAnswering, "jive-agentic-workflow-comment-answering", "https://github.com/jive-sh/jive-agentic-workflow-comment-answering"),
+  fromInstalledPackage(skillRefinementRetries, "jive-agentic-workflow-skill-refinement", "https://github.com/jive-sh/jive-agentic-workflow-skill-refinement"),
+  fromInstalledPackage(skillRefinement, "jive-agentic-workflow-skill-refinement", "https://github.com/jive-sh/jive-agentic-workflow-skill-refinement"),
+  fromInstalledPackage(commandDocMaintenance, "jive-agentic-workflow-command-doc-maintenance", "https://github.com/jive-sh/jive-agentic-workflow-command-doc-maintenance"),
+  fromInstalledPackage(commandDocMaintenanceHourly, "jive-agentic-workflow-command-doc-maintenance", "https://github.com/jive-sh/jive-agentic-workflow-command-doc-maintenance"),
+]
 
 /**
  * The connectors the organization installs, each a dependency in `package.json`: the name its component is mounted

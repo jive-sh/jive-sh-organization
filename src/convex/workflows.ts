@@ -1,5 +1,5 @@
 import { componentsGeneric } from "convex/server"
-import { workflowFunctions } from "jive-abstract-organization/app/index.js"
+import { machineLaunchUses, workflowFunctions } from "jive-abstract-organization/app/index.js"
 import { connectors, organization, workflows } from "./installed"
 
 /**
@@ -46,4 +46,4 @@ export const {
   sweepSubWorkflowTasks,
   resourceOfRun,
   callResource,
-} = workflowFunctions({ workflows, components: componentsGeneric(), connectors: { organization, installed: connectors } })
+} = workflowFunctions({ workflows, components: componentsGeneric(), connectors: { organization, installed: connectors }, otherUses: [machineLaunchUses] })

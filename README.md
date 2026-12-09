@@ -24,7 +24,7 @@ or the organization runs it (self-hosted), as the organization chose when it was
     own `CONNECTION_KEY`, kept for the organization name `jive-sh`. Jira's and Convex's are mounted with no OAuth
     client, so neither signs in yet.
 - `workflowView.ts` is what a member sees of the workflows, with the token Jive's server signs for them: `list`, every
-  installed workflow with its counts, and the reads the Jive app's diagram makes (`workflow`, `counts`, `tasksAt`,
+  installed workflow with its counts and registered package, and the reads the Jive app's diagram makes (`workflow`, `counts`, `tasksAt`,
   `stepStats`, `stepRuns`, `task`), an owner's `setBudgets`, and the organization's spending limit: a member reads it
   (`spendingLimit`) and an owner sets it (`setSpendingLimit`). While the newest reading of what the organization has spent
   is at or past the limit, no agent step of any workflow is given out. Registration attaches `workflows:timerTurnDue`
