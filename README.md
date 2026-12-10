@@ -30,7 +30,11 @@ or the organization runs it (self-hosted), as the organization chose when it was
     installed, adding a dependency writes through `github`. `packageRegistryNpm` now runs `jive-connector-npm`,
     swapped in place under the same mount, so its existing connection, grants and repository choices stay as they are
     and nothing moves. An owner starting a new npm sign-in selects the resource types it enables
-    (`requestedResources` in `installed.ts`). DigitalOcean's connection doesn't move yet.
+    (`requestedResources` in `installed.ts`). `computeDigitalOcean` likewise runs `jive-connector-digitalocean`, swapped
+    in place: the component keeps its name, so its connection, grants, computeCheck's binding and its worker records
+    stay, and cleanup of workers started before the swap keeps working. Its old sign-in asked DigitalOcean for every
+    scope the connector's API calls check, so the connection keeps serving workers and volumes. A new DigitalOcean
+    sign-in redirects back to Jive, which organization servers don't take yet.
 - `workflowView.ts` is what a member sees of the workflows, with the token Jive's server signs for them: `list`, every
   installed workflow with its counts and registered package, and the reads the Jive app's diagram makes (`workflow`, `counts`, `tasksAt`,
   `stepStats`, `stepRuns`, `task`), an owner's `setBudgets`, and the organization's spending limit: a member reads it

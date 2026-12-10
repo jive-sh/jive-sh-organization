@@ -6,7 +6,7 @@ import { commentAnswering } from "jive-agentic-workflow-comment-answering/workfl
 import { skillRefinement, skillRefinementRetries } from "jive-agentic-workflow-skill-refinement/workflows"
 import type { InstalledConnector } from "jive-abstract-organization/app/index.js"
 import { convexIdentity } from "jive-connector-backend-host-convex"
-import { digitalOceanIdentity } from "jive-connector-compute-digitalocean"
+import { digitalOceanIdentity } from "jive-connector-digitalocean"
 import { cloudflareIdentity } from "jive-connector-domain-host-cloudflare"
 import { githubIdentity } from "jive-connector-github"
 import { githubIdentity as legacyGitHubIdentity } from "jive-connector-git-host-github"
@@ -61,5 +61,5 @@ export const connectors: ReadonlyArray<InstalledConnector> = [
   { mount: "backendHostConvex", identity: convexIdentity },
   { mount: "taskBoardJira", identity: jiraIdentity },
   { mount: "domainHostCloudflare", identity: cloudflareIdentity },
-  { mount: "computeDigitalOcean", identity: digitalOceanIdentity },
+  { mount: "computeDigitalOcean", identity: digitalOceanIdentity, requestedResources: true },
 ]
