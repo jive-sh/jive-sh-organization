@@ -1,6 +1,6 @@
 import { componentsGeneric } from "convex/server"
 import { computeFunctions } from "jive-abstract-organization/app/index.js"
-import { organization } from "./installed"
+import { organization } from "./organization"
 
 /**
  * Running DigitalOcean workers and volumes through the organization's DigitalOcean connection, for a job the CI gate

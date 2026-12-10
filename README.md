@@ -18,16 +18,16 @@ or the organization runs it (self-hosted), as the organization chose when it was
     component once for each, under the workflow's name, and `workflows.ts` makes the internal functions over them,
     with the hooks that hand a task to a sub-workflow (`startSubWorkflowTasks`, `subWorkflowTaskEnded`,
     `sweepSubWorkflowTasks`);
-  - its seven connectors, each a dependency in `package.json`, mounted in `convex.config.ts` under the names Jive's
-    server used: `gitHostGithub`, `packageRegistryNpm`, `staticSiteHostGithubPages`, `backendHostConvex`,
-    `taskBoardJira`, `domainHostCloudflare` and `computeDigitalOcean`. Each seals its connections under this server's
-    own `CONNECTION_KEY`, kept for the organization name `jive-sh`. Jira's and Convex's are mounted with no OAuth
-    client, so neither signs in yet. Beside them, `jive-connector-github` is mounted as `github`. It replaces
-    `gitHostGithub` (`movesFrom` in `installed.ts`), so each deploy moves the legacy GitHub connection into it without
-    opening the credential, and copies its grants, repository choices and workflow bindings (`connectionMovePlan`,
-    `recordConnectionMove`, `connectionMoves`, `workflows:moveBindings`). The legacy sign-in has exactly the `repo` and
-    `read:org` scopes, so the moved connection covers organizations, repositories and Pages sites. While both are
-    installed, adding a dependency writes through `github`. `packageRegistryNpm` now runs `jive-connector-npm`,
+  - its six connectors, each a dependency in `package.json`, mounted in `convex.config.ts`: `jive-connector-github` as
+    `github`, and, under the names Jive's server used, `packageRegistryNpm`, `backendHostConvex`, `taskBoardJira`,
+    `domainHostCloudflare` and `computeDigitalOcean`. Each seals its connections under this server's own
+    `CONNECTION_KEY`, kept for the organization name `jive-sh`. Jira's is mounted with no OAuth client, so it doesn't
+    sign in yet. Convex's signs in by the Convex CLI's device grant on this server since `jive-connector-convex`
+    0.2.0. `github` holds the GitHub connection earlier deploys moved, sealed, from the legacy
+    `gitHostGithub` mount, with its grants, repository choices and workflow bindings. Its sign-in has exactly the `repo`
+    and `read:org` scopes, so it covers organizations, repositories and Pages sites. The legacy mounts `gitHostGithub`
+    and `staticSiteHostGithubPages` are no longer installed: Convex keeps an unmounted component's data, so their tables
+    stay, and nothing moves on a deploy any more. `packageRegistryNpm` now runs `jive-connector-npm`,
     swapped in place under the same mount, so its existing connection, grants and repository choices stay as they are
     and nothing moves. An owner starting a new npm sign-in selects the resource types it enables
     (`requestedResources` in `installed.ts`). `computeDigitalOcean` likewise runs `jive-connector-digitalocean`, swapped

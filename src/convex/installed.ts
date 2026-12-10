@@ -9,9 +9,7 @@ import { convexIdentity } from "jive-connector-convex"
 import { digitalOceanIdentity } from "jive-connector-digitalocean"
 import { cloudflareIdentity } from "jive-connector-cloudflare"
 import { githubIdentity } from "jive-connector-github"
-import { githubIdentity as legacyGitHubIdentity } from "jive-connector-git-host-github"
 import { npmIdentity } from "jive-connector-npm"
-import { githubPagesIdentity } from "jive-connector-static-site-host-github-pages"
 import { jiraIdentity } from "jive-connector-jira"
 import manifest from "../../package.json"
 
@@ -45,15 +43,8 @@ export const workflows: ReadonlyArray<Workflow.WorkflowDefinition<any, any>> = [
  * `convex.config.ts` mounts each one's component under that name.
  */
 export const connectors: ReadonlyArray<InstalledConnector> = [
-  { mount: "gitHostGithub", identity: legacyGitHubIdentity },
-  // The legacy GitHub sign-in asked for exactly the repo and read:org scopes, which cover all three of jive-connector-github's resource types.
-  { mount: "github", identity: githubIdentity, requestedResources: true, movesFrom: [{ mount: "gitHostGithub", covers: [
-    { provider: "git-host", resourceType: "organization" },
-    { provider: "git-host", resourceType: "repository" },
-    { provider: "static-site-host", resourceType: "site" },
-  ] }] },
+  { mount: "github", identity: githubIdentity, requestedResources: true },
   { mount: "packageRegistryNpm", identity: npmIdentity, requestedResources: true },
-  { mount: "staticSiteHostGithubPages", identity: githubPagesIdentity },
   { mount: "backendHostConvex", identity: convexIdentity, requestedResources: true },
   { mount: "taskBoardJira", identity: jiraIdentity, requestedResources: true },
   { mount: "domainHostCloudflare", identity: cloudflareIdentity, requestedResources: true },

@@ -1,7 +1,7 @@
 import { makeFunctionReference } from "convex/server"
 import { workerFunctions, type WorkerAccessInput } from "jive-abstract-organization/app/index.js"
 import { comments } from "./comments"
-import { organization } from "./installed"
+import { organization } from "./organization"
 
 const internal = (name: string) => makeFunctionReference<any>(`workflows:${name}`) as any
 

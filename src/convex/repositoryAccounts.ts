@@ -4,7 +4,7 @@ import { connectors, organization } from "./installed"
 
 export const repositoryAccounts = repositoryAccountFunctions({
   organization, installed: connectors, components: componentsGeneric(),
-  module: "repositoryAccounts", additionalAccountMounts: ["gitHostGithub", "staticSiteHostGithubPages", "github"],
+  module: "repositoryAccounts", additionalAccountMounts: ["github"],
 })
 
 export const { ensure, observe, reconcile, reassign } = repositoryAccounts

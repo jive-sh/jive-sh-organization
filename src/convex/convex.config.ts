@@ -5,9 +5,7 @@ import backendHostConvex from "jive-connector-convex/convex.config.js"
 import computeDigitalOcean from "jive-connector-digitalocean/convex.config.js"
 import domainHostCloudflare from "jive-connector-cloudflare/convex.config.js"
 import github from "jive-connector-github/convex.config.js"
-import gitHostGithub from "jive-connector-git-host-github/convex.config.js"
 import packageRegistryNpm from "jive-connector-npm/convex.config.js"
-import staticSiteHostGithubPages from "jive-connector-static-site-host-github-pages/convex.config.js"
 import taskBoardJira from "jive-connector-jira/convex.config.js"
 import { connectors, workflows } from "./installed"
 
@@ -23,12 +21,11 @@ installConnectors({
   app,
   installed: connectors,
   components: {
-    gitHostGithub: { component: gitHostGithub, env: { REQUIRE_ACCOUNT_ACTIVATION: "true" } },
     github: { component: github, env: { REQUIRE_ACCOUNT_ACTIVATION: "true" } },
     packageRegistryNpm: { component: packageRegistryNpm, env: { NPM_REGISTRY_URL: app.env.NPM_REGISTRY_URL, REQUIRE_ACCOUNT_ACTIVATION: "true" } },
-    staticSiteHostGithubPages: { component: staticSiteHostGithubPages, env: { REQUIRE_ACCOUNT_ACTIVATION: "true" } },
-    // Mounted with no OAuth client: where their client secrets live is an open decision, so neither signs in yet.
+    // Signs in by the Convex CLI device grant on this deployment (jive-connector-convex 0.2.0), so it needs no OAuth client.
     backendHostConvex: { component: backendHostConvex },
+    // Mounted with no OAuth client: where its client secret lives is an open decision, so it does not sign in yet.
     taskBoardJira: { component: taskBoardJira, env: { REQUIRE_ACCOUNT_ACTIVATION: "true" } },
     domainHostCloudflare: { component: domainHostCloudflare },
     computeDigitalOcean: { component: computeDigitalOcean, env: { WORKER_REPORT_URL: app.env.WORKER_REPORT_URL } },

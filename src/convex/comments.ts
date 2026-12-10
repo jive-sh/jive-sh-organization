@@ -1,6 +1,6 @@
 import { makeFunctionReference } from "convex/server"
 import { workflowCommentFunctions } from "jive-abstract-organization/app/index.js"
-import { organization } from "./installed"
+import { organization } from "./organization"
 
 const internal = (name: string) => makeFunctionReference<any>(`workflows:${name}`) as any
 const encode = encodeURIComponent

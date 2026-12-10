@@ -46,5 +46,4 @@ export const {
   sweepSubWorkflowTasks,
   resourceOfRun,
   callResource,
-  moveBindings,
 } = workflowFunctions({ workflows, components: componentsGeneric(), connectors: { organization, installed: connectors }, otherUses: [machineLaunchUses] })
