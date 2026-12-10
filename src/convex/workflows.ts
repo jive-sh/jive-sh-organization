@@ -1,6 +1,7 @@
 import { componentsGeneric } from "convex/server"
 import { machineLaunchUses, workflowFunctions } from "jive-abstract-organization/app/index.js"
-import { connectors, organization, workflows } from "./installed"
+import { connectors, organization, workflowNames } from "./installed"
+import { workflows } from "./installedWorkflows"
 
 /**
  * The functions over the organization's workflows: registering them, giving out their work, binding their resources to
@@ -8,7 +9,9 @@ import { connectors, organization, workflows } from "./installed"
  * only the deployment's own key reaches it, except `requirements`, which answers a member of the organization with what
  * each workflow's declared resources are bound to. `resourceOfRun` and `callResource` are what a worker's
  * `resourceCall` reaches a connector through, for a step's declared resource; `recordSpendingReading` is where a reading
- * of what the organization has spent is recorded for its spending limit.
+ * of what the organization has spent is recorded for its spending limit. The definitions come from
+ * `installedWorkflows.ts`, and the names `convex.config.ts` installed components under from `installed.ts`; a
+ * definition naming another workflow than those is refused.
  */
 export const {
   requirements,
@@ -46,4 +49,4 @@ export const {
   sweepSubWorkflowTasks,
   resourceOfRun,
   callResource,
-} = workflowFunctions({ workflows, components: componentsGeneric(), connectors: { organization, installed: connectors }, otherUses: [machineLaunchUses] })
+} = workflowFunctions({ workflowNames, workflows, components: componentsGeneric(), connectors: { organization, installed: connectors }, otherUses: [machineLaunchUses] })

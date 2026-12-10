@@ -7,16 +7,17 @@ import cloudflare from "jive-connector-cloudflare/convex.config.js"
 import github from "jive-connector-github/convex.config.js"
 import packageRegistryNpm from "jive-connector-npm/convex.config.js"
 import taskBoardJira from "jive-connector-jira/convex.config.js"
-import { connectors, workflows } from "./installed"
+import { connectors, workflowNames } from "./installed"
 
 /**
  * The organization's Convex app, its server, hosted by Jive (managed) or self-hosted. It installs the workflow
- * platform's component once for each workflow in `installed.ts`, under the workflow's name, and each connector in
+ * platform's component once for each workflow `installed.ts` names, under that name, and each connector in
  * `installed.ts` under its mount name, sealing under this server's own `CONNECTION_KEY`, with the environment Jive's
- * server gave the same component, except Jira's and Convex's OAuth clients.
+ * server gave the same component, except Jira's and Convex's OAuth clients. It reads the workflows' names alone, never
+ * their definitions, because Convex evaluates this config within one second on every push.
  */
 const app = defineApp({ env: connectorAppEnv })
-installWorkflows({ app, component: workflowPlatform, workflows })
+installWorkflows({ app, component: workflowPlatform, workflowNames })
 installConnectors({
   app,
   installed: connectors,

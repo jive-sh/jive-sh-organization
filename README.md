@@ -14,10 +14,14 @@ or the organization runs it (self-hosted), as the organization chose when it was
     workflows' diagrams in the Jive app. `comments.ts` keeps those comments (`workflowComments.ts` exports what a member
     calls, `workers.ts` what the answering workflow's steps call), and makes each new comment, and each newly put 👍, a
     task of `commentAnswering` in the same transaction. Its steps run on no worker yet, so its tasks wait at Decide.
-    `convex.config.ts` installs the workflow platform's
-    component once for each, under the workflow's name, and `workflows.ts` makes the internal functions over them,
-    with the hooks that hand a task to a sub-workflow (`startSubWorkflowTasks`, `subWorkflowTaskEnded`,
-    `sweepSubWorkflowTasks`);
+    `installed.ts` lists the workflows' names only, each package's from its `<package>/workflow-names`, a module that
+    imports nothing, and `convex.config.ts` installs the workflow platform's component once for each name. Convex
+    evaluates that config within one second on every push, so it loads none of the workflows' code
+    (jive-abstract-organization 0.23.0). `installedWorkflows.ts` holds the
+    definitions, which only the modules that run workflows import (`workflows.ts`, `workflowView.ts` and
+    `computeLauncher.ts`). `workflows.ts` makes the internal functions over them, refusing definitions that name other
+    workflows than `installed.ts` does, with the hooks that hand a task to a sub-workflow (`startSubWorkflowTasks`,
+    `subWorkflowTaskEnded`, `sweepSubWorkflowTasks`);
   - its six connectors, each a dependency in `package.json`, mounted in `convex.config.ts`: `jive-connector-github` as
     `github`, `jive-connector-cloudflare` as `cloudflare`, and, under the names Jive's server used, `packageRegistryNpm`,
     `backendHostConvex`, `taskBoardJira` and `computeDigitalOcean`. Each seals its connections under this server's own
@@ -71,7 +75,7 @@ or the organization runs it (self-hosted), as the organization chose when it was
   for the same audience, and the abstract lets in only a deploy job of Jive's shared pipeline on `main` of a repository
   of jive-sh's GitHub owner, after a push or a manual run. Convex evaluates it within one second when the app is pushed,
   so it imports only `organization.ts` (the organization's name) and the abstract's `app/auth-config.js`, never
-  `installed.ts`, which loads every connector and workflow package.
+  `installed.ts`, which loads every connector package.
 - `jive.organization.name` in `package.json` names the Jive organization whose server this app is deployed to. Its
   deploy job gets the server's address and key from Jive, so the repository holds no secret for it. The deploy gives
   the server its `CONNECTION_KEY` once, sets the gate's GitHub owner from its own job, and checks that the gate

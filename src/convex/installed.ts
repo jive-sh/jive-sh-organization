@@ -1,9 +1,7 @@
-import type { Workflow } from "@jive-sh/workflow-platform"
-import { Option } from "effect"
-import { computeCheck } from "jive-agentic-workflow-compute-check/workflows"
-import { commandDocMaintenance, commandDocMaintenanceHourly } from "jive-agentic-workflow-command-doc-maintenance/workflows"
-import { commentAnswering } from "jive-agentic-workflow-comment-answering/workflows"
-import { skillRefinement, skillRefinementRetries } from "jive-agentic-workflow-skill-refinement/workflows"
+import { workflowNames as computeCheckWorkflowNames } from "jive-agentic-workflow-compute-check/workflow-names"
+import { workflowNames as commandDocMaintenanceWorkflowNames } from "jive-agentic-workflow-command-doc-maintenance/workflow-names"
+import { workflowNames as commentAnsweringWorkflowNames } from "jive-agentic-workflow-comment-answering/workflow-names"
+import { workflowNames as skillRefinementWorkflowNames } from "jive-agentic-workflow-skill-refinement/workflow-names"
 import type { InstalledConnector } from "jive-abstract-organization/app/index.js"
 import { convexIdentity } from "jive-connector-convex"
 import { digitalOceanIdentity } from "jive-connector-digitalocean"
@@ -11,29 +9,20 @@ import { cloudflareIdentity } from "jive-connector-cloudflare"
 import { githubIdentity } from "jive-connector-github"
 import { npmIdentity } from "jive-connector-npm"
 import { jiraIdentity } from "jive-connector-jira"
-import manifest from "../../package.json"
 
 export { organization } from "./organization"
 
 /**
- * The workflows the organization runs, each a definition a workflow package exports from `<package>/workflows`. Both
- * `convex.config.ts` (their components) and `workflows.ts` (the functions over them) read this list, and each workflow
- * in it is installed once. The compute check proves the compute path: its step runs on a machine the launcher starts.
- * Comment answering answers the comments members leave on the workflows' diagrams (`comments.ts`).
+ * The names of the workflows the organization runs, each package's from its `<package>/workflow-names`, a module that
+ * imports nothing. `convex.config.ts` installs one component per name, and Convex evaluates that config within one
+ * second on every push, so it loads none of the workflows' code. Their definitions are in `installedWorkflows.ts`, and
+ * `workflows.ts` refuses definitions that name other workflows than these.
  */
-function fromInstalledPackage(definition: Workflow.WorkflowDefinition<any, any>, name: keyof typeof manifest.dependencies, repository: string) {
-  // The installed package pins identify older definitions built before provenance was emitted.
-  return { ...definition, package: Option.orElse(definition.package ?? Option.none(), () =>
-    Option.some({ name, version: manifest.dependencies[name], repository })) }
-}
-
-export const workflows: ReadonlyArray<Workflow.WorkflowDefinition<any, any>> = [
-  fromInstalledPackage(computeCheck, "jive-agentic-workflow-compute-check", "https://github.com/jive-sh/jive-agentic-workflow-compute-check"),
-  fromInstalledPackage(commentAnswering, "jive-agentic-workflow-comment-answering", "https://github.com/jive-sh/jive-agentic-workflow-comment-answering"),
-  fromInstalledPackage(skillRefinementRetries, "jive-agentic-workflow-skill-refinement", "https://github.com/jive-sh/jive-agentic-workflow-skill-refinement"),
-  fromInstalledPackage(skillRefinement, "jive-agentic-workflow-skill-refinement", "https://github.com/jive-sh/jive-agentic-workflow-skill-refinement"),
-  fromInstalledPackage(commandDocMaintenance, "jive-agentic-workflow-command-doc-maintenance", "https://github.com/jive-sh/jive-agentic-workflow-command-doc-maintenance"),
-  fromInstalledPackage(commandDocMaintenanceHourly, "jive-agentic-workflow-command-doc-maintenance", "https://github.com/jive-sh/jive-agentic-workflow-command-doc-maintenance"),
+export const workflowNames: ReadonlyArray<string> = [
+  ...computeCheckWorkflowNames,
+  ...commentAnsweringWorkflowNames,
+  ...skillRefinementWorkflowNames,
+  ...commandDocMaintenanceWorkflowNames,
 ]
 
 /**

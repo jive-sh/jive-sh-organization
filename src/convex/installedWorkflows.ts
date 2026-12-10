@@ -1,0 +1,30 @@
+import type { Workflow } from "@jive-sh/workflow-platform"
+import { Option } from "effect"
+import { computeCheck } from "jive-agentic-workflow-compute-check/workflows"
+import { commandDocMaintenance, commandDocMaintenanceHourly } from "jive-agentic-workflow-command-doc-maintenance/workflows"
+import { commentAnswering } from "jive-agentic-workflow-comment-answering/workflows"
+import { skillRefinement, skillRefinementRetries } from "jive-agentic-workflow-skill-refinement/workflows"
+import manifest from "../../package.json"
+
+function fromInstalledPackage(definition: Workflow.WorkflowDefinition<any, any>, name: keyof typeof manifest.dependencies, repository: string) {
+  // The installed package pins identify older definitions built before provenance was emitted.
+  return { ...definition, package: Option.orElse(definition.package ?? Option.none(), () =>
+    Option.some({ name, version: manifest.dependencies[name], repository })) }
+}
+
+/**
+ * The definitions of the workflows `installed.ts` names, each from its package's `<package>/workflows`, which loads every
+ * step's code. Only the modules that run workflows import this list (`workflows.ts`, `workflowView.ts` and
+ * `computeLauncher.ts`), never `convex.config.ts`, which installs the workflows' components by their names alone.
+ * `workflows.ts` refuses definitions naming other workflows than `installed.ts` does. The compute check proves the
+ * compute path: its step runs on a machine the launcher starts. Comment answering answers the comments members leave on
+ * the workflows' diagrams (`comments.ts`).
+ */
+export const workflows: ReadonlyArray<Workflow.WorkflowDefinition<any, any>> = [
+  fromInstalledPackage(computeCheck, "jive-agentic-workflow-compute-check", "https://github.com/jive-sh/jive-agentic-workflow-compute-check"),
+  fromInstalledPackage(commentAnswering, "jive-agentic-workflow-comment-answering", "https://github.com/jive-sh/jive-agentic-workflow-comment-answering"),
+  fromInstalledPackage(skillRefinementRetries, "jive-agentic-workflow-skill-refinement", "https://github.com/jive-sh/jive-agentic-workflow-skill-refinement"),
+  fromInstalledPackage(skillRefinement, "jive-agentic-workflow-skill-refinement", "https://github.com/jive-sh/jive-agentic-workflow-skill-refinement"),
+  fromInstalledPackage(commandDocMaintenance, "jive-agentic-workflow-command-doc-maintenance", "https://github.com/jive-sh/jive-agentic-workflow-command-doc-maintenance"),
+  fromInstalledPackage(commandDocMaintenanceHourly, "jive-agentic-workflow-command-doc-maintenance", "https://github.com/jive-sh/jive-agentic-workflow-command-doc-maintenance"),
+]

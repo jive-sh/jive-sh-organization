@@ -1,7 +1,8 @@
 import { componentsGeneric } from "convex/server"
 import { computeLauncherFunctions } from "jive-abstract-organization/app/index.js"
 import manifest from "../../package.json"
-import { connectors, organization, workflows } from "./installed"
+import { connectors, organization } from "./installed"
+import { workflows } from "./installedWorkflows"
 
 /** The packages a machine installs to run a workflow from `@jive-sh/workflow-platform`: the versions this server runs. */
 const platformPackages = [
