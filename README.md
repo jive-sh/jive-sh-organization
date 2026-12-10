@@ -22,7 +22,12 @@ or the organization runs it (self-hosted), as the organization chose when it was
     server used: `gitHostGithub`, `packageRegistryNpm`, `staticSiteHostGithubPages`, `backendHostConvex`,
     `taskBoardJira`, `domainHostCloudflare` and `computeDigitalOcean`. Each seals its connections under this server's
     own `CONNECTION_KEY`, kept for the organization name `jive-sh`. Jira's and Convex's are mounted with no OAuth
-    client, so neither signs in yet.
+    client, so neither signs in yet. Beside them, `jive-connector-github` is mounted as `github`. It replaces
+    `gitHostGithub` (`movesFrom` in `installed.ts`), so each deploy moves the legacy GitHub connection into it without
+    opening the credential, and copies its grants, repository choices and workflow bindings (`connectionMovePlan`,
+    `recordConnectionMove`, `connectionMoves`, `workflows:moveBindings`). The legacy sign-in has exactly the `repo` and
+    `read:org` scopes, so the moved connection covers organizations, repositories and Pages sites. While both are
+    installed, adding a dependency writes through `github`. The npm and DigitalOcean connections don't move yet.
 - `workflowView.ts` is what a member sees of the workflows, with the token Jive's server signs for them: `list`, every
   installed workflow with its counts and registered package, and the reads the Jive app's diagram makes (`workflow`, `counts`, `tasksAt`,
   `stepStats`, `stepRuns`, `task`), an owner's `setBudgets`, and the organization's spending limit: a member reads it

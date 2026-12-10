@@ -50,7 +50,12 @@ export const workflows: ReadonlyArray<Workflow.WorkflowDefinition<any, any>> = [
  */
 export const connectors: ReadonlyArray<InstalledConnector> = [
   { mount: "gitHostGithub", identity: legacyGitHubIdentity },
-  { mount: "github", identity: githubIdentity, requestedResources: true },
+  // The legacy GitHub sign-in asked for exactly the repo and read:org scopes, which cover all three of jive-connector-github's resource types.
+  { mount: "github", identity: githubIdentity, requestedResources: true, movesFrom: [{ mount: "gitHostGithub", covers: [
+    { provider: "git-host", resourceType: "organization" },
+    { provider: "git-host", resourceType: "repository" },
+    { provider: "static-site-host", resourceType: "site" },
+  ] }] },
   { mount: "packageRegistryNpm", identity: npmIdentity },
   { mount: "staticSiteHostGithubPages", identity: githubPagesIdentity },
   { mount: "backendHostConvex", identity: convexIdentity },
