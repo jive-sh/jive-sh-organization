@@ -1,14 +1,14 @@
 import { defineApp } from "convex/server"
 import workflowPlatform from "@jive-sh/workflow-platform/component/convex.config.js"
 import { connectorAppEnv, installConnectors, installWorkflows } from "jive-abstract-organization/app/index.js"
-import backendHostConvex from "jive-connector-backend-host-convex/convex.config.js"
+import backendHostConvex from "jive-connector-convex/convex.config.js"
 import computeDigitalOcean from "jive-connector-digitalocean/convex.config.js"
-import domainHostCloudflare from "jive-connector-domain-host-cloudflare/convex.config.js"
+import domainHostCloudflare from "jive-connector-cloudflare/convex.config.js"
 import github from "jive-connector-github/convex.config.js"
 import gitHostGithub from "jive-connector-git-host-github/convex.config.js"
 import packageRegistryNpm from "jive-connector-npm/convex.config.js"
 import staticSiteHostGithubPages from "jive-connector-static-site-host-github-pages/convex.config.js"
-import taskBoardJira from "jive-connector-task-board-jira/convex.config.js"
+import taskBoardJira from "jive-connector-jira/convex.config.js"
 import { connectors, workflows } from "./installed"
 
 /**

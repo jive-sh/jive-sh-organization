@@ -34,7 +34,10 @@ or the organization runs it (self-hosted), as the organization chose when it was
     in place: the component keeps its name, so its connection, grants, computeCheck's binding and its worker records
     stay, and cleanup of workers started before the swap keeps working. Its old sign-in asked DigitalOcean for every
     scope the connector's API calls check, so the connection keeps serving workers and volumes. A new DigitalOcean
-    sign-in redirects back to Jive, which organization servers don't take yet.
+    sign-in redirects back to Jive, which organization servers don't take yet. `backendHostConvex`, `taskBoardJira`
+    and `domainHostCloudflare` run `jive-connector-convex`, `jive-connector-jira` and `jive-connector-cloudflare`,
+    swapped in place while none of them held a connection; a Cloudflare sign-in on `domainHostCloudflare` now also
+    offers Workers and R2 buckets.
 - `workflowView.ts` is what a member sees of the workflows, with the token Jive's server signs for them: `list`, every
   installed workflow with its counts and registered package, and the reads the Jive app's diagram makes (`workflow`, `counts`, `tasksAt`,
   `stepStats`, `stepRuns`, `task`), an owner's `setBudgets`, and the organization's spending limit: a member reads it
@@ -65,7 +68,9 @@ or the organization runs it (self-hosted), as the organization chose when it was
   revision against the verified GitHub owner, repository and connection.
 - `auth.config.ts` is the CI gate: it trusts GitHub Actions ID tokens for `jive-organization:jive-sh` and Jive's tokens
   for the same audience, and the abstract lets in only a deploy job of Jive's shared pipeline on `main` of a repository
-  of jive-sh's GitHub owner, after a push or a manual run.
+  of jive-sh's GitHub owner, after a push or a manual run. Convex evaluates it within one second when the app is pushed,
+  so it imports only `organization.ts` (the organization's name) and the abstract's `app/auth-config.js`, never
+  `installed.ts`, which loads every connector and workflow package.
 - `jive.organization.name` in `package.json` names the Jive organization whose server this app is deployed to. Its
   deploy job gets the server's address and key from Jive, so the repository holds no secret for it. The deploy gives
   the server its `CONNECTION_KEY` once, sets the gate's GitHub owner from its own job, and checks that the gate

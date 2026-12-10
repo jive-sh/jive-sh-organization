@@ -5,21 +5,17 @@ import { commandDocMaintenance, commandDocMaintenanceHourly } from "jive-agentic
 import { commentAnswering } from "jive-agentic-workflow-comment-answering/workflows"
 import { skillRefinement, skillRefinementRetries } from "jive-agentic-workflow-skill-refinement/workflows"
 import type { InstalledConnector } from "jive-abstract-organization/app/index.js"
-import { convexIdentity } from "jive-connector-backend-host-convex"
+import { convexIdentity } from "jive-connector-convex"
 import { digitalOceanIdentity } from "jive-connector-digitalocean"
-import { cloudflareIdentity } from "jive-connector-domain-host-cloudflare"
+import { cloudflareIdentity } from "jive-connector-cloudflare"
 import { githubIdentity } from "jive-connector-github"
 import { githubIdentity as legacyGitHubIdentity } from "jive-connector-git-host-github"
 import { npmIdentity } from "jive-connector-npm"
 import { githubPagesIdentity } from "jive-connector-static-site-host-github-pages"
-import { jiraIdentity } from "jive-connector-task-board-jira"
+import { jiraIdentity } from "jive-connector-jira"
 import manifest from "../../package.json"
 
-/**
- * The Jive organization this server is, as `package.json` names it for the deploy (`jive.organization.name`): the name
- * its connectors keep its connections under, and the audience of every token for it.
- */
-export const organization: string = manifest.jive.organization.name
+export { organization } from "./organization"
 
 /**
  * The workflows the organization runs, each a definition a workflow package exports from `<package>/workflows`. Both
@@ -58,8 +54,8 @@ export const connectors: ReadonlyArray<InstalledConnector> = [
   ] }] },
   { mount: "packageRegistryNpm", identity: npmIdentity, requestedResources: true },
   { mount: "staticSiteHostGithubPages", identity: githubPagesIdentity },
-  { mount: "backendHostConvex", identity: convexIdentity },
-  { mount: "taskBoardJira", identity: jiraIdentity },
-  { mount: "domainHostCloudflare", identity: cloudflareIdentity },
+  { mount: "backendHostConvex", identity: convexIdentity, requestedResources: true },
+  { mount: "taskBoardJira", identity: jiraIdentity, requestedResources: true },
+  { mount: "domainHostCloudflare", identity: cloudflareIdentity, requestedResources: true },
   { mount: "computeDigitalOcean", identity: digitalOceanIdentity, requestedResources: true },
 ]
