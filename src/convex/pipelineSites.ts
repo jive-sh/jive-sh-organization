@@ -3,10 +3,10 @@ import { pipelineSiteFunctions } from "jive-abstract-organization/app/index.js"
 import { organization } from "./installed"
 import { repositoryAccounts } from "./repositoryAccounts"
 
-/**
- * Publishing a jive-sh repository's site from its own deploy job, through the CI gate and the organization's GitHub
- * Pages connection: `archiveUploadUrl`, `publish` and `publication`, each for the job's own repository only.
- */
-export const { archiveUploadUrl, publish, publication, archiveSize, reserveArchive, beginArchive, completeArchive, claimArchive, expireArchive, disposeArchive } = pipelineSiteFunctions({
-  organization, mount: "staticSiteHostGithubPages", components: componentsGeneric(), module: "pipelineSites", repositoryAccounts,
+/** The signed CI routes and their archive functions share the same GitHub account selection. */
+export const pages = pipelineSiteFunctions({
+  organization, mount: "github", repositoryDeploy: true,
+  components: componentsGeneric(), module: "pipelineSites", repositoryAccounts,
 })
+
+export const { archiveUploadUrl, publish, publication, archiveSize, reserveArchive, beginArchive, completeArchive, claimArchive, expireArchive, disposeArchive, recordPublication, hasPublication, expirePublication } = pages
