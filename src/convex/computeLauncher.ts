@@ -25,8 +25,8 @@ export const { launch, check, worker, plans, computeConnections, liveFor, launch
     // The compute check: one small machine at a time, for at most ten minutes each.
     computeCheck: {
       machines: {
-        install: platformPackages,
-        module: "@jive-sh/workflow-platform/worker/compute-check.ts",
+        install: [...platformPackages, `jive-agentic-workflow-compute-check@${manifest.dependencies["jive-agentic-workflow-compute-check"]}`],
+        module: "jive-agentic-workflow-compute-check/workflows",
         cpus: 1,
         memoryGib: 1,
         timeoutSeconds: 600,
