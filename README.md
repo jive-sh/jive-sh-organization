@@ -19,8 +19,8 @@ or the organization runs it (self-hosted), as the organization chose when it was
     with the hooks that hand a task to a sub-workflow (`startSubWorkflowTasks`, `subWorkflowTaskEnded`,
     `sweepSubWorkflowTasks`);
   - its six connectors, each a dependency in `package.json`, mounted in `convex.config.ts`: `jive-connector-github` as
-    `github`, and, under the names Jive's server used, `packageRegistryNpm`, `backendHostConvex`, `taskBoardJira`,
-    `domainHostCloudflare` and `computeDigitalOcean`. Each seals its connections under this server's own
+    `github`, `jive-connector-cloudflare` as `cloudflare`, and, under the names Jive's server used, `packageRegistryNpm`,
+    `backendHostConvex`, `taskBoardJira` and `computeDigitalOcean`. Each seals its connections under this server's own
     `CONNECTION_KEY`, kept for the organization name `jive-sh`. Jira's is mounted with no OAuth client, so it doesn't
     sign in yet. Convex's signs in by the Convex CLI's device grant on this server since `jive-connector-convex`
     0.2.0. `github` holds the GitHub connection earlier deploys moved, sealed, from the legacy
@@ -34,10 +34,11 @@ or the organization runs it (self-hosted), as the organization chose when it was
     in place: the component keeps its name, so its connection, grants, computeCheck's binding and its worker records
     stay, and cleanup of workers started before the swap keeps working. Its old sign-in asked DigitalOcean for every
     scope the connector's API calls check, so the connection keeps serving workers and volumes. A new DigitalOcean
-    sign-in redirects back to Jive, which organization servers don't take yet. `backendHostConvex`, `taskBoardJira`
-    and `domainHostCloudflare` run `jive-connector-convex`, `jive-connector-jira` and `jive-connector-cloudflare`,
-    swapped in place while none of them held a connection; a Cloudflare sign-in on `domainHostCloudflare` now also
-    offers Workers and R2 buckets.
+    sign-in redirects back to Jive, which organization servers don't take yet. `backendHostConvex` and `taskBoardJira`
+    run `jive-connector-convex` and `jive-connector-jira`, swapped in place while neither held a connection.
+    `jive-connector-cloudflare` was swapped in the same way under the legacy mount `domainHostCloudflare`. Since 0.10.5
+    it is mounted as `cloudflare`, the name its component declares and the one Add connector writes. The legacy mount
+    held no connection, and Convex keeps its unmounted tables. A Cloudflare sign-in also offers Workers and R2 buckets.
 - `workflowView.ts` is what a member sees of the workflows, with the token Jive's server signs for them: `list`, every
   installed workflow with its counts and registered package, and the reads the Jive app's diagram makes (`workflow`, `counts`, `tasksAt`,
   `stepStats`, `stepRuns`, `task`), an owner's `setBudgets`, and the organization's spending limit: a member reads it

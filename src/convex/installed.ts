@@ -47,6 +47,6 @@ export const connectors: ReadonlyArray<InstalledConnector> = [
   { mount: "packageRegistryNpm", identity: npmIdentity, requestedResources: true },
   { mount: "backendHostConvex", identity: convexIdentity, requestedResources: true },
   { mount: "taskBoardJira", identity: jiraIdentity, requestedResources: true },
-  { mount: "domainHostCloudflare", identity: cloudflareIdentity, requestedResources: true },
+  { mount: "cloudflare", identity: cloudflareIdentity, requestedResources: true },
   { mount: "computeDigitalOcean", identity: digitalOceanIdentity, requestedResources: true },
 ]
