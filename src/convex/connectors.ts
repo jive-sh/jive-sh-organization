@@ -12,7 +12,7 @@ import { repositoryAccounts } from "./repositoryAccounts"
  *
  * npm remains connected on this deployment between deploys. Its repository pins and grants authorize npm publishing.
  */
-export const { connections, serverEnvironment, call, issue, allow, caller, sealForImport, groups, request, startSignIn, pollSignIn, disconnect, signInDiagnostics, connectionMovePlan, recordConnectionMove, connectionMoves } = connectorFunctions({
+export const { connections, serverEnvironment, call, issue, allow, caller, sealForImport, groups, request, startSignIn, pollSignIn, disconnect, signInDiagnostics, connectionMovePlan, recordConnectionMove, connectionMoves, importMovedConnection, allowMovedConnection } = connectorFunctions({
   organization,
   installed: connectors,
   repositoryAccounts,
