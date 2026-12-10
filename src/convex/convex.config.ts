@@ -6,7 +6,7 @@ import computeDigitalOcean from "jive-connector-compute-digitalocean/convex.conf
 import domainHostCloudflare from "jive-connector-domain-host-cloudflare/convex.config.js"
 import github from "jive-connector-github/convex.config.js"
 import gitHostGithub from "jive-connector-git-host-github/convex.config.js"
-import packageRegistryNpm from "jive-connector-package-registry-npm/convex.config.js"
+import packageRegistryNpm from "jive-connector-npm/convex.config.js"
 import staticSiteHostGithubPages from "jive-connector-static-site-host-github-pages/convex.config.js"
 import taskBoardJira from "jive-connector-task-board-jira/convex.config.js"
 import { connectors, workflows } from "./installed"

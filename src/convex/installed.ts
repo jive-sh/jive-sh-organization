@@ -10,7 +10,7 @@ import { digitalOceanIdentity } from "jive-connector-compute-digitalocean"
 import { cloudflareIdentity } from "jive-connector-domain-host-cloudflare"
 import { githubIdentity } from "jive-connector-github"
 import { githubIdentity as legacyGitHubIdentity } from "jive-connector-git-host-github"
-import { npmIdentity } from "jive-connector-package-registry-npm"
+import { npmIdentity } from "jive-connector-npm"
 import { githubPagesIdentity } from "jive-connector-static-site-host-github-pages"
 import { jiraIdentity } from "jive-connector-task-board-jira"
 import manifest from "../../package.json"
@@ -56,7 +56,7 @@ export const connectors: ReadonlyArray<InstalledConnector> = [
     { provider: "git-host", resourceType: "repository" },
     { provider: "static-site-host", resourceType: "site" },
   ] }] },
-  { mount: "packageRegistryNpm", identity: npmIdentity },
+  { mount: "packageRegistryNpm", identity: npmIdentity, requestedResources: true },
   { mount: "staticSiteHostGithubPages", identity: githubPagesIdentity },
   { mount: "backendHostConvex", identity: convexIdentity },
   { mount: "taskBoardJira", identity: jiraIdentity },

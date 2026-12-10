@@ -27,7 +27,10 @@ or the organization runs it (self-hosted), as the organization chose when it was
     opening the credential, and copies its grants, repository choices and workflow bindings (`connectionMovePlan`,
     `recordConnectionMove`, `connectionMoves`, `workflows:moveBindings`). The legacy sign-in has exactly the `repo` and
     `read:org` scopes, so the moved connection covers organizations, repositories and Pages sites. While both are
-    installed, adding a dependency writes through `github`. The npm and DigitalOcean connections don't move yet.
+    installed, adding a dependency writes through `github`. `packageRegistryNpm` now runs `jive-connector-npm`,
+    swapped in place under the same mount, so its existing connection, grants and repository choices stay as they are
+    and nothing moves. An owner starting a new npm sign-in selects the resource types it enables
+    (`requestedResources` in `installed.ts`). DigitalOcean's connection doesn't move yet.
 - `workflowView.ts` is what a member sees of the workflows, with the token Jive's server signs for them: `list`, every
   installed workflow with its counts and registered package, and the reads the Jive app's diagram makes (`workflow`, `counts`, `tasksAt`,
   `stepStats`, `stepRuns`, `task`), an owner's `setBudgets`, and the organization's spending limit: a member reads it
