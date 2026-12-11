@@ -7,12 +7,12 @@ import { repositoryAccounts } from "./repositoryAccounts"
 import { access } from "./workers"
 
 /** The worker report route: each DigitalOcean worker posts its result here once, with its one-time secret. */
-const compute = computeFunctions({ organization, mount: "computeDigitalOcean", system: "digitalocean", components: componentsGeneric() })
+const compute = computeFunctions({ organization, installed: connectors, mount: "computeDigitalOcean", system: "digitalocean", components: componentsGeneric() })
 const http = httpRouter()
 http.route({ path: compute.workerReportPath, method: "POST", handler: compute.workerReport })
 const api = connectorFunctions({ organization, installed: connectors, components: componentsGeneric(), repositoryAccounts,
   npmProvisionOnUnprotectedRef: manifest.jive.organization.npmProvisionOnUnprotectedRef })
-installCiHttp(http, { organization, observeJob: repositoryAccounts.observeJob, operations: { ...api.ci, ...compute.ci, ...pages.ci }, lockPreparation: lockCallback("dependencies") })
+installCiHttp(http, { organization, installed: connectors, observeJob: repositoryAccounts.observeJob, operations: { ...api.ci, ...compute.ci, ...pages.ci }, lockPreparation: lockCallback("dependencies") })
 http.route({ path: PAGES_UPLOAD_PATH, method: "POST", handler: pages.upload })
 // The compute workers: the key their tokens are checked with, and their runs' files.
 http.route({ path: ORGANIZATION_WORKER_JWKS_PATH, method: "GET", handler: organizationWorkerJwks })

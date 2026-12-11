@@ -1,5 +1,5 @@
 import { organizationAuthConfig } from "jive-abstract-organization/app/auth-config.js"
-import { organization } from "./organization"
+import { connectors, organization } from "./installed"
 
-/** Trusts GitHub's published keys and Jive's issuer for organization workers and app members. */
-export default organizationAuthConfig({ organization })
+/** Trusts its installed git host connectors' pipeline issuers and keys, and Jive's issuer for organization workers and app members. */
+export default organizationAuthConfig({ organization, installed: connectors })

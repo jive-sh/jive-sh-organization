@@ -1,11 +1,11 @@
 import { componentsGeneric } from "convex/server"
 import { pipelineSiteFunctions } from "jive-abstract-organization/app/index.js"
-import { organization } from "./installed"
+import { connectors, organization } from "./installed"
 import { repositoryAccounts } from "./repositoryAccounts"
 
 /** The signed CI routes and their archive functions share the same GitHub account selection. */
 export const pages = pipelineSiteFunctions({
-  organization, mount: "github", repositoryDeploy: true,
+  organization, installed: connectors, mount: "github", repositoryDeploy: true,
   components: componentsGeneric(), module: "pipelineSites", repositoryAccounts,
 })
 

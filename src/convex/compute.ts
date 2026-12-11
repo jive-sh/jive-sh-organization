@@ -1,6 +1,6 @@
 import { componentsGeneric } from "convex/server"
 import { computeFunctions } from "jive-abstract-organization/app/index.js"
-import { organization } from "./organization"
+import { connectors, organization } from "./installed"
 
 /**
  * Running DigitalOcean workers and volumes through the organization's DigitalOcean connection, for a job the CI gate
@@ -8,5 +8,5 @@ import { organization } from "./organization"
  * `remove`, `createVolume` and `removeVolume`. The worker report route is in `http.ts`.
  */
 export const { allow, run, get, remove, createVolume, removeVolume } = computeFunctions({
-  organization, mount: "computeDigitalOcean", system: "digitalocean", components: componentsGeneric(),
+  organization, installed: connectors, mount: "computeDigitalOcean", system: "digitalocean", components: componentsGeneric(),
 })
