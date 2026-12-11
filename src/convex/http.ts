@@ -18,7 +18,7 @@ http.route({ path: PAGES_UPLOAD_PATH, method: "POST", handler: pages.upload })
 http.route({ path: ORGANIZATION_WORKER_JWKS_PATH, method: "GET", handler: organizationWorkerJwks })
 http.route({ path: "/worker/token", method: "POST", handler: managedWorkerTokenHttp({
   organization,
-  workflows: { work: ["skillRefinement", "skillRefinementRetries"], intake: ["skillRefinement"] },
+  workflows: { work: ["skillRefinement"], intake: ["skillRefinement"] },
 }) })
 const worker = (name: string) => makeFunctionReference<any>(`workers:${name}`) as any
 const workerRoutes = workerHttp(access, { runAllowed: worker("runAllowed"), fileAllowed: worker("fileAllowed"), recordFile: worker("recordFile"), recordFeedback: worker("recordFeedback"), forgetFile: worker("forgetFile") })

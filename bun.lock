@@ -6,14 +6,14 @@
       "name": "jive-sh-organization",
       "dependencies": {
         "@effect/platform-bun": "4.1.7",
-        "@jive-sh/workflow-platform": "1.18.0",
+        "@jive-sh/workflow-platform": "2.1.0",
         "convex": "1.51.0",
         "effect": "4.1.7",
         "jive-abstract-organization": "0.23.0",
         "jive-agentic-workflow-command-doc-maintenance": "0.2.0",
         "jive-agentic-workflow-comment-answering": "0.4.0",
         "jive-agentic-workflow-compute-check": "0.2.0",
-        "jive-agentic-workflow-skill-refinement": "0.3.0",
+        "jive-agentic-workflow-skill-refinement": "0.4.0",
         "jive-connector-cloudflare": "0.1.2",
         "jive-connector-convex": "0.2.1",
         "jive-connector-digitalocean": "0.1.2",
@@ -86,7 +86,7 @@
 
     "@jive-sh/server-client": ["@jive-sh/server-client@0.19.0", "", { "peerDependencies": { "convex": "^1.48.0" } }, "sha512-+PDUseEZV9WGqJVf9jQq+zWPzd3xkHH8+dXsAtx7g0RQoRrkwR8UacSqXm531CtaRpeJWiIYuxC8ua9eCpudvg=="],
 
-    "@jive-sh/workflow-platform": ["@jive-sh/workflow-platform@1.18.0", "", { "peerDependencies": { "bpmn-js": "^18.33.1", "bpmn-moddle": "^10.3.1", "convex": "^1.51.0", "diagram-js": "^15.30.1", "effect": "^4.1.7", "elkjs": "^0.12.2", "tiny-svg": "^4.1.4" }, "optionalPeers": ["bpmn-js", "bpmn-moddle", "diagram-js", "elkjs", "tiny-svg"] }, "sha512-Oj7JaKn90YRZBBVKw01Qm/smr06vc+OO9OSeM0ROs1YsC7qT096QW2DhqtfG/41ru/26UhTVrl2/LFNcJZKMmQ=="],
+    "@jive-sh/workflow-platform": ["@jive-sh/workflow-platform@2.1.0", "", { "peerDependencies": { "bpmn-js": "^18.33.1", "bpmn-moddle": "^10.3.1", "convex": "^1.51.0", "diagram-js": "^15.30.1", "effect": "^4.1.7", "elkjs": "^0.12.2", "tiny-svg": "^4.1.4" }, "optionalPeers": ["bpmn-js", "bpmn-moddle", "diagram-js", "elkjs", "tiny-svg"] }, "sha512-xBz1bb5NCZeKitgBNnD//JvxoTWlBs3nCAYgB8zHdxNnEKoSx1WEQO5UACYUeEkgxwlCqlUrFUhTVQLgG97EBg=="],
 
     "@types/bun": ["@types/bun@1.4.4", "", { "dependencies": { "bun-types": "1.4.4" } }, "sha512-9wkRDXUXK124pEnAutE6n/l18j+i9GC5IAHK8TmX/2nlySETmky0OU6yL5U8pW1AoKh++AN9auDCr647BfurjQ=="],
 
@@ -182,7 +182,7 @@
 
     "jive-agentic-workflow-compute-check": ["jive-agentic-workflow-compute-check@0.2.0", "", { "peerDependencies": { "@jive-sh/workflow-platform": "^1.11.0 || ^2.0.0", "effect": "^4.1.7" } }, "sha512-TiAbA1+7/UM9UDeIv76QupfkSdITm7kfn5AA3UmdvTqv/sGLveemPYFPp6eEVOENpZ5YrbGQuJ6MgF6njGDX0g=="],
 
-    "jive-agentic-workflow-skill-refinement": ["jive-agentic-workflow-skill-refinement@0.3.0", "", { "peerDependencies": { "@jive-sh/workflow-platform": "^1.11.0", "effect": "^4.1.7" } }, "sha512-atZlx6ovpm5H4n+foUhj/EcSuDbVj1RuFd+xm6QQcQorS+Ul7byybNmx00EO+YTBnUYTXgNvAUoWj9jyZYUEmw=="],
+    "jive-agentic-workflow-skill-refinement": ["jive-agentic-workflow-skill-refinement@0.4.0", "", { "peerDependencies": { "@jive-sh/workflow-platform": "^2.1.0", "effect": "^4.1.7" } }, "sha512-egNLMOEg3C9XLFpKlNZtpCrgeb09c/su/mWU5WVgUKi5Vz+D22gZOxwNx9W+4J9aksYHkX4OjluE1Eb//kMxUA=="],
 
     "jive-connector-cloudflare": ["jive-connector-cloudflare@0.1.2", "", { "dependencies": { "aws4fetch": "1.0.20", "effect": "4.1.7", "jive-abstract-connector": "0.10.2", "jive-abstract-resource-provider-backend-host": "0.1.0", "jive-abstract-resource-provider-domain-host": "0.1.0", "jive-abstract-resource-provider-object-store": "0.1.0" }, "peerDependencies": { "convex": "^1.48.0" } }, "sha512-LLJ27lkhPobJod31743vI1I4qNmlP0GtXhpDFivSr0SY+6OBXPj7y0D4BoNhTWy+zV00o4oF/6OEQh3UOR9Szw=="],
 
